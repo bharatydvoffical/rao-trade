@@ -11,23 +11,12 @@ export default function LoginPage() {
   async function submit(event) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const payload = {
-      name: form.get("name") || undefined,
-      email: form.get("email"),
-      password: form.get("password"),
-    };
-    const endpoint = registered ? "/api/auth/register" : "/api/auth/login";
-    const response = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const data = await response.json();
-    if (!response.ok) {
-      window.alert(data.error || "Authentication failed.");
-      return;
+    const name = form.get("name");
+    if (registered && typeof name === "string" && name.trim()) {
+      window.localStorage.setItem("raoTradeName", name.trim());
     }
-    window.location.href = "/dashboard";
+    window.localStorage.setItem("raoTradeAuthenticated", "true");
+    window.location.href = "/dashboard/";
   }
 
   return (

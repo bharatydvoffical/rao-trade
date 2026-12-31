@@ -19,11 +19,9 @@ export default function DashboardPage() {
   const [tradeMessage, setTradeMessage] = useState("");
 
   useEffect(() => {
-    fetch("/api/auth/me")
-      .then((response) => {
-        if (!response.ok) window.location.href = "/login";
-      })
-      .catch(() => { window.location.href = "/login"; });
+    if (window.localStorage.getItem("raoTradeAuthenticated") !== "true") {
+      window.location.href = "/login/";
+    }
   }, []);
 
   function placeTrade(direction) {
