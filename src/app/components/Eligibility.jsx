@@ -11,41 +11,38 @@ const eligibilityList = [
 
 export default function Eligibility() {
   return (
-    <section id="eligibility" className="bg-gray-50 py-16">
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Heading */}
-        <div className="text-center mb-10">
-          <h2 className="text-4xl font-bold text-blue-900">
+    <section id="eligibility" className="bg-slate-50 py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold text-slate-900 md:text-3xl">
             Eligibility
           </h2>
-          <p className="text-gray-600 mt-3 max-w-2xl mx-auto">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
             This program is suitable for students, graduates, freshers, and
             anyone looking to build a successful career in the Banking &
             Financial Services industry.
           </p>
         </div>
 
-        {/* Eligibility Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {eligibilityList.map((item, index) => (
             <div
               key={index}
-              className="bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300"
+              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-200 hover:shadow-md"
             >
               <div className="flex items-start gap-3">
-                <CheckCircle className="text-green-600 w-6 h-6 mt-1" />
-                <p className="text-gray-700 font-medium">{item}</p>
+                <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
+                <p className="text-sm font-medium text-slate-700">{item}</p>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Note */}
-        <div className="mt-10 bg-blue-900 text-white rounded-xl p-6 text-center">
-          <h3 className="text-2xl font-semibold">
+        <div className="mt-6 rounded-xl border border-blue-100 bg-blue-50 p-6">
+          <h3 className="text-lg font-bold text-slate-900">
             No Prior Banking Experience Required
           </h3>
-          <p className="mt-2 text-blue-100">
+          <p className="mt-2 text-sm leading-6 text-slate-600">
             Our training program is specially designed for beginners. We start
             from the fundamentals and help you become job-ready through
             practical learning and expert guidance.

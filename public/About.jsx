@@ -11,11 +11,11 @@ export default function About() {
             </span>
 
             <h2 className="text-4xl font-bold text-gray-900 mt-3 mb-6">
-              Welcome to GIYANSH GLOBAL SERVICES
+              Welcome to Rao Trade
             </h2>
 
             <p className="text-gray-600 leading-8 mb-5">
-              GIYANSH GLOBAL SERVICES is a professional training and
+              Rao Trade is a professional trading education and
               career development organization dedicated to preparing
               students for successful careers in the Banking &
               Financial Services industry.

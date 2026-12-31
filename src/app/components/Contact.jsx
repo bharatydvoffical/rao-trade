@@ -1,84 +1,75 @@
 export default function Contact() {
   return (
-    <section id="contact" className="bg-slate-950 text-white py-20">
-      <div className="max-w-6xl mx-auto px-6">
-
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-blue-400">
+    <section id="contact" className="scroll-mt-24 bg-slate-50 py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold text-slate-900 md:text-3xl">
             Contact Us
           </h2>
-          <p className="text-gray-300 mt-3">
-            We'd love to hear from you. Get in touch with us today.
+          <p className="mt-2 text-sm text-slate-600">
+            We&apos;d love to hear from you. Get in touch with us today.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-
-          {/* Contact Details */}
-          <div className="bg-slate-900 rounded-2xl p-8 shadow-xl border border-blue-600">
-
-            <h3 className="text-2xl font-semibold mb-6 text-blue-400">
-              GIYANSH GLOBAL SERVICES
+        <div className="grid gap-5 md:grid-cols-2">
+          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h3 className="text-lg font-bold text-slate-900">
+              Rao Trade
             </h3>
-
-            <div className="space-y-5">
-
-              <div>
-                <h4 className="font-semibold text-gray-300">📱 Mobile</h4>
-                <p className="text-lg">+91 7877349895</p>
+            <div className="mt-5 grid gap-4">
+              <div className="rounded-lg bg-slate-50 p-4">
+                <h4 className="text-xs font-bold uppercase tracking-wide text-slate-500">Mobile</h4>
+                <a href="tel:+917023830102" className="mt-1 block font-semibold text-slate-900 hover:text-blue-700">+91 7023830102</a>
               </div>
-
-              <div>
-                <h4 className="font-semibold text-gray-300">📧 Email</h4>
-                <p>info@giyanshglobalservice.com</p>
+              <div className="rounded-lg bg-slate-50 p-4">
+                <h4 className="text-xs font-bold uppercase tracking-wide text-slate-500">Email</h4>
+                <a href="mailto:info@raotrade.com" className="mt-1 block font-semibold text-slate-900 hover:text-blue-700">info@raotrade.com</a>
               </div>
-
-              <div>
-                <h4 className="font-semibold text-gray-300">🕒 Working Hours</h4>
-                <p>Monday – Friday</p>
-                <p>8:00 AM – 6:00 PM</p>
+              <div className="rounded-lg bg-slate-50 p-4">
+                <h4 className="text-xs font-bold uppercase tracking-wide text-slate-500">Working Hours</h4>
+                <p className="mt-1 font-semibold text-slate-900">Monday – Friday · 8:00 AM – 6:00 PM</p>
               </div>
-
             </div>
           </div>
-
-          {/* Contact Form */}
-          <div className="bg-slate-900 rounded-2xl p-8 shadow-xl border border-blue-600">
-
-            <form className="space-y-5">
-
+          <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+            <h3 className="text-lg font-bold text-slate-900">Send an Enquiry</h3>
+            <form className="mt-5 space-y-4" action="mailto:info@raotrade.com" method="post" encType="text/plain">
               <input
                 type="text"
+                name="name"
                 placeholder="Your Name"
-                className="w-full input-dark"
+                aria-label="Your Name"
+                required
+                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-blue-600"
               />
-
               <input
                 type="email"
+                name="email"
                 placeholder="Your Email"
-                className="w-full input-dark"
+                aria-label="Your Email"
+                required
+                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-blue-600"
               />
-
               <input
                 type="tel"
+                name="phone"
                 placeholder="Mobile Number"
-                className="w-full input-dark"
+                aria-label="Mobile Number"
+                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-blue-600"
               />
-
               <textarea
+                name="message"
                 rows="5"
                 placeholder="Your Message"
-                className="w-full input-dark"
+                aria-label="Your Message"
+                required
+                className="w-full rounded-lg border border-slate-300 px-4 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-blue-600"
               ></textarea>
-
-              <button className="w-full bg-blue-600 hover:bg-blue-700 py-3 rounded-lg font-semibold transition">
+              <button type="submit" className="w-full rounded-md bg-blue-600 py-3 text-sm font-bold text-white transition hover:bg-blue-700">
                 Send Message
               </button>
-
             </form>
-
           </div>
-
         </div>
       </div>
     </section>

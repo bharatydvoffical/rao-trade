@@ -19,27 +19,28 @@ const learningItems = [
 
 export default function Learning() {
   return (
-    <section id="learning" className="py-20 bg-gray-50">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-blue-900">
-            What You'll Learn
+    <section id="learning" className="bg-slate-50 py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold text-slate-900 md:text-3xl">
+            What You&apos;ll Learn
           </h2>
-          <p className="mt-4 text-gray-600 max-w-2xl mx-auto">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
             Build practical banking, finance, communication, and interview
             skills to become industry-ready.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {learningItems.map((item, index) => (
             <div
               key={index}
-              className="bg-white rounded-xl shadow-md p-6 hover:shadow-xl transition duration-300 border-t-4 border-blue-700"
+              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-200 hover:shadow-md"
             >
-              <div className="text-3xl mb-4">📘</div>
-
-              <h3 className="text-lg font-semibold text-gray-800">
+              <div className="mb-4 grid h-9 w-9 place-items-center rounded-lg bg-blue-50 text-sm font-bold text-blue-700">
+                {String(index + 1).padStart(2, "0")}
+              </div>
+              <h3 className="text-base font-semibold text-slate-800">
                 {item}
               </h3>
             </div>

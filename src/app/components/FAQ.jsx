@@ -39,29 +39,30 @@ export default function FAQ() {
   };
 
   return (
-    <section className="py-20 bg-slate-50">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-blue-900">
+    <section className="bg-white py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold text-slate-900 md:text-3xl">
             Frequently Asked Questions
           </h2>
-          <p className="text-gray-600 mt-3">
+          <p className="mt-2 text-sm text-slate-600">
             Everything you need to know about our Banking & Finance Career
             Launch Program.
           </p>
         </div>
 
-        <div className="space-y-5">
+        <div className="grid gap-3 md:grid-cols-2">
           {faqs.map((faq, index) => (
             <div
               key={index}
-              className="bg-white rounded-2xl shadow-md overflow-hidden transition duration-300 hover:shadow-xl"
+              className="overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:border-blue-200"
             >
               <button
                 onClick={() => toggle(index)}
-                className="w-full flex justify-between items-center p-6 text-left"
+                aria-expanded={active === index}
+                className="flex w-full items-center justify-between gap-4 p-5 text-left"
               >
-                <span className="font-semibold text-lg text-gray-800">
+                <span className="text-sm font-bold text-slate-800">
                   {faq.question}
                 </span>
 
@@ -79,7 +80,7 @@ export default function FAQ() {
                     : "max-h-0 opacity-0"
                 } overflow-hidden`}
               >
-                <p className="px-6 pb-6 text-gray-600">{faq.answer}</p>
+                <p className="px-5 pb-5 text-sm leading-6 text-slate-600">{faq.answer}</p>
               </div>
             </div>
           ))}

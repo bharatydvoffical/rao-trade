@@ -2,42 +2,26 @@ import { Phone, Mail, MapPin } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-blue-900 text-white py-8">
-      <div className="max-w-7xl mx-auto px-6 text-center">
-
-        <h2 className="text-2xl font-bold">
-          GIYANSH GLOBAL SERVICES
-        </h2>
-
-        <p className="mt-2 text-blue-100">
-          Empowering Careers. Building Futures.
-        </p>
-
-        <div className="mt-6 space-y-3">
-
-          <div className="flex justify-center items-center gap-2">
-            <Phone size={18} />
-            <span>+91 7877349895</span>
-          </div>
-
-          <div className="flex justify-center items-center gap-2">
-            <Mail size={18} />
-            <span>info@giyanshglobalservices.com</span>
-          </div>
-
-          <div className="flex justify-center items-center gap-2">
-            <MapPin size={18} />
-            <span>India</span>
-          </div>
-
+    <footer className="border-t border-slate-200 bg-white py-8">
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 text-sm text-slate-600 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+        <div>
+          <h2 className="font-bold tracking-wide text-slate-900">RAO TRADE</h2>
+          <p className="mt-1">Empowering Careers. Building Futures.</p>
         </div>
-
-        <hr className="my-6 border-blue-700" />
-
-        <p className="text-sm text-blue-200">
-          © {new Date().getFullYear()} GIYANSH GLOBAL SERVICES. All Rights Reserved.
+        <div className="flex flex-col gap-3 sm:flex-row sm:gap-6">
+          <a href="tel:+917023830102" className="flex items-center gap-2 hover:text-blue-700">
+            <Phone size={16} /> +91 7023830102
+          </a>
+          <a href="mailto:info@raotrade.com" className="flex items-center gap-2 hover:text-blue-700">
+            <Mail size={16} /> info@raotrade.com
+          </a>
+          <span className="flex items-center gap-2">
+            <MapPin size={16} /> India
+          </span>
+        </div>
+        <p className="text-xs text-slate-500 md:text-right">
+          © {new Date().getFullYear()} RAO TRADE. All Rights Reserved.
         </p>
-
       </div>
     </footer>
   );

@@ -28,33 +28,33 @@ const steps = [
 
 export default function Admission() {
   return (
-    <section id="admission" className="bg-gray-50 py-16">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-blue-900">
+    <section id="admission" className="bg-slate-50 py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold text-slate-900 md:text-3xl">
             Admission Process
           </h2>
-          <p className="mt-4 text-gray-600">
+          <p className="mt-2 text-sm text-slate-600">
             Follow these simple steps to enroll in the Banking & Finance Career
             Launch Program.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-5 gap-6">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map((step) => (
             <div
               key={step.id}
-              className="bg-white rounded-2xl shadow-lg p-6 text-center hover:shadow-2xl transition duration-300"
+              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-blue-200 hover:shadow-md"
             >
-              <div className="w-14 h-14 mx-auto flex items-center justify-center rounded-full bg-blue-900 text-white text-xl font-bold">
+              <div className="grid h-10 w-10 place-items-center rounded-lg bg-blue-50 text-sm font-bold text-blue-700">
                 {step.id}
               </div>
 
-              <h3 className="mt-5 text-lg font-semibold text-gray-800">
+              <h3 className="mt-4 text-base font-bold text-slate-900">
                 {step.title}
               </h3>
 
-              <p className="mt-3 text-gray-600 text-sm">
+              <p className="mt-2 text-sm leading-6 text-slate-600">
                 {step.description}
               </p>
             </div>
@@ -62,11 +62,8 @@ export default function Admission() {
         </div>
 
         <div className="mt-12 text-center">
-          <a
-            href="/apply"
-            className="inline-block bg-blue-900 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"
-          >
-            Enroll Now
+          <a href="/apply" className="inline-flex rounded-md bg-blue-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-blue-700">
+            Apply for the Program
           </a>
         </div>
       </div>
