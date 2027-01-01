@@ -13,7 +13,7 @@ export const policyPages = {
       {
         title: "Information submitted through this website",
         paragraphs: [
-          "The business-enquiry form on this static website does not currently transmit or store submissions. Once a verified business email is configured, submitting the form prepares an email in the visitor’s own email application. The visitor chooses whether to send it, and the email provider may process it.",
+          "The business-enquiry form does not currently transmit or store submissions. Once a verified business email is configured, submitting the form prepares an email in the visitor’s own email application. The visitor chooses whether to send it, and the email provider may process it.",
           "Do not include passwords, payment credentials, identity documents, or other sensitive information in an enquiry.",
         ],
       },
@@ -21,7 +21,7 @@ export const policyPages = {
         title: "Technical information and browser storage",
         paragraphs: [
           "The hosting provider may process technical information such as request data under its own terms. Any analytics, cookies, third-party tools, or additional data collection must be documented here before they are enabled.",
-          "Separate legacy demo pages may store practice-session information in the visitor’s browser. The exact data and retention behavior should be reviewed before those pages are promoted.",
+          "The market-page watchlist and separate legacy demo pages may store user-selected instruments or practice-session information in the visitor’s browser. This data is device-local and is not an account or synchronised with a server. Clearing browser site data can remove it.",
         ],
       },
       {
@@ -40,14 +40,16 @@ export const policyPages = {
       {
         title: "Website status",
         paragraphs: [
-          "This website introduces GIYANSH GLOBAL SERVICE and RAO TRADE. It does not currently provide an online checkout, accept orders, collect payments, or confirm product availability.",
-          "Product information, prices, quotations, delivery arrangements, and other commercial terms must be confirmed separately in writing before a transaction is agreed.",
+          "This website provides general market information and education for RAO TRADE. It does not currently operate a brokerage or exchange, accept or execute trades, collect payments, or confirm that an instrument is available through any provider.",
+          "Any future broker, data-provider or other third-party service will be subject to its own verified terms, permissions and disclosures. Do not treat a market reference as an offer or instruction to transact.",
         ],
       },
       {
         title: "Information and availability",
         paragraphs: [
-          "Catalogue content may be incomplete while verified product details are being prepared. A product reference or enquiry option is not a promise that an item is available, can be supplied, or can be delivered to a particular location.",
+          "Instrument references and educational content may be incomplete. Listing an asset does not mean it is available to trade through RAO TRADE or any particular provider.",
+          "Market information and educational content are general only, may be incomplete, and are not investment advice or a recommendation. Market prices and historical charts are unavailable until a licensed provider is configured; any later data must be identified by source, timestamp and real-time, delayed or indicative status.",
+          "The platform does not currently provide registration, a persistent portfolio, price alerts, brokerage access, custody, payments or trade execution. Do not submit transaction instructions or credentials through this website.",
         ],
       },
       {
@@ -66,14 +68,14 @@ export const policyPages = {
       {
         title: "No website checkout",
         paragraphs: [
-          "This website does not currently take product orders or payments. It therefore does not charge for purchases or issue refunds through a website checkout.",
+          "This website does not currently accept trades, orders or payments, and it does not charge a website fee. It therefore does not issue refunds through a website checkout.",
         ],
       },
       {
         title: "Transactions arranged separately",
         paragraphs: [
-          "No general refund promise or denial is made here for a transaction arranged through another channel. Any applicable refund terms must be clearly agreed before payment and must comply with applicable law. Keep your order confirmation and payment records.",
-          "If the business begins accepting orders, this draft must be replaced with the actual refund process, eligibility, timelines, payment method, and contact route before launch.",
+          "This notice makes no refund promise or denial for a transaction or service arranged with another provider. Refer to that provider’s terms and applicable law.",
+          "If the business later collects a fee or payment, publish the actual refund process, eligibility, timelines, payment method and contact route before accepting it.",
         ],
       },
     ],
@@ -86,14 +88,14 @@ export const policyPages = {
       {
         title: "No online orders",
         paragraphs: [
-          "This website does not currently accept or confirm product orders, so there is no website order to cancel.",
+          "This website does not currently accept or execute trades, orders or paid services, so there is no website transaction to cancel.",
         ],
       },
       {
         title: "Separate arrangements",
         paragraphs: [
-          "For any arrangement made through another channel, the cancellation process and any related charges or refunds must be provided and agreed for that transaction before confirmation, subject to applicable law.",
-          "Actual cancellation steps, cut-off points and contact details have not been supplied. They must be verified and added before this policy is used for sales.",
+          "Any cancellation process for a separate third-party account or service is governed by that provider’s terms and applicable law. RAO TRADE does not cancel transactions on a user’s behalf.",
+          "If this website later offers a paid service, publish its actual cancellation steps and contact route before launch.",
         ],
       },
     ],
@@ -106,14 +108,94 @@ export const policyPages = {
       {
         title: "No delivery promise on this website",
         paragraphs: [
-          "This website does not currently accept product orders or calculate shipping. No delivery area, carrier, delivery time, shipping charge, tracking service, or international shipping capability is promised here.",
+          "This website provides digital market information and does not currently sell or deliver physical goods. No shipping area, carrier, delivery time, shipping charge, tracking service or international delivery capability is offered.",
         ],
       },
       {
         title: "Confirm before ordering",
         paragraphs: [
-          "If a product is offered through another channel, availability, delivery address, costs, estimated timing, and applicable terms must be confirmed for that specific transaction before payment or order confirmation.",
-          "The company’s actual fulfilment practices have not been provided. Complete and review this policy against those practices before accepting orders.",
+          "Any later physical-goods service would require its own verified availability, delivery locations, costs, estimated timing and terms before it is offered.",
+          "No fulfilment practice or delivery capability is asserted by this website.",
+        ],
+      },
+    ],
+  },
+  "risk-disclosure": {
+    title: "Financial Market Risk Disclosure",
+    description:
+      "Risk information for market-related content published through RAO TRADE.",
+    sections: [
+      {
+        title: "Market and investment risk",
+        paragraphs: [
+          "Investments and trading involve risk. Prices can move against a position, markets can become illiquid, and losses may include some or all of the amount invested. Leverage, where offered by another provider, can increase losses.",
+          "Past performance and hypothetical examples are not reliable indicators of future results. A watchlist, chart or market-data display is not a recommendation to buy, sell or hold an instrument.",
+        ],
+      },
+      {
+        title: "Information is not advice",
+        paragraphs: [
+          "RAO TRADE provides general market information and educational material only. Nothing on this website is an offer, solicitation, personalised investment recommendation, or financial, legal or tax advice. Consider your circumstances and consult an appropriately qualified professional before making financial decisions.",
+        ],
+      },
+      {
+        title: "Current platform limitations",
+        paragraphs: [
+          "A licensed market-data feed, account service, portfolio connection, broker integration and trade execution are not enabled. No order is transmitted and no customer funds are accepted or held through this website.",
+          "Applicable legal and regulatory disclosures must be confirmed by the company and reviewed by qualified Indian counsel before any regulated service is activated.",
+        ],
+      },
+    ],
+  },
+  "crypto-risk-disclosure": {
+    title: "Cryptocurrency Risk Disclosure",
+    description:
+      "Important risks associated with digital assets referenced in RAO TRADE market information.",
+    sections: [
+      {
+        title: "High volatility and loss risk",
+        paragraphs: [
+          "Digital-asset prices can change rapidly and may become difficult to trade. You may lose some or all of the amount invested. Market availability, liquidity, and prices can differ materially between venues.",
+        ],
+      },
+      {
+        title: "Technology, custody and regulatory risk",
+        paragraphs: [
+          "Digital assets and related networks may be affected by software defects, cyber incidents, network disruption, lost access credentials, protocol changes, and evolving legal or regulatory treatment. A displayed asset reference does not mean RAO TRADE supports its purchase, sale, transfer or custody.",
+        ],
+      },
+      {
+        title: "No crypto service enabled",
+        paragraphs: [
+          "This website does not operate a crypto exchange, wallet, custody service or transfer service, and it does not accept customer funds. Market information is unavailable until a provider and data rights are configured.",
+          "This disclosure is a preliminary framework, not legal advice. Confirm the actual service scope and applicable Indian requirements with qualified counsel before enabling any digital-asset functionality.",
+        ],
+      },
+    ],
+  },
+  "market-data-disclaimer": {
+    title: "Market Data Disclaimer",
+    description:
+      "How market quotes, data status, source and timing are intended to be presented on RAO TRADE.",
+    sections: [
+      {
+        title: "No market feed is currently connected",
+        paragraphs: [
+          "The platform currently has no licensed market-data provider configured. It does not display current market prices, price changes, trading volumes, top gainers, top losers, or financial-news headlines as live information.",
+        ],
+      },
+      {
+        title: "Provider labels when data is enabled",
+        paragraphs: [
+          "When an authorised data provider is connected, each quote should identify its source, asset, currency, timestamp and applicable status: real-time, delayed or indicative. Delays and coverage depend on the provider, instrument, venue, licence and user entitlement.",
+          "Data can be incomplete, delayed, revised or unavailable. Verify important information with the relevant exchange, issuer or licensed provider before relying on it.",
+        ],
+      },
+      {
+        title: "No recommendation or execution",
+        paragraphs: [
+          "Market data is provided for general information and education, not as investment advice or a recommendation. RAO TRADE does not execute trades or warrant data accuracy, completeness, timeliness or fitness for a particular purpose.",
+          "Provider terms, attribution requirements and permitted display rights must be reviewed before any data is published.",
         ],
       },
     ],
@@ -126,7 +208,7 @@ export const policyPages = {
       {
         title: "Business information",
         paragraphs: [
-          "This website identifies GIYANSH GLOBAL SERVICE as the company and RAO TRADE as its separate trading brand. Specific business activities, product details, locations, registrations, credentials, and capabilities are not asserted unless they are supplied and verified.",
+          "This website identifies GIYANSH GLOBAL SERVICE as the company and RAO TRADE as its financial market information and education brand. Specific company activities, locations, registrations, credentials and capabilities are not asserted unless supplied and verified.",
         ],
       },
       {

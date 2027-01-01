@@ -1,42 +1,43 @@
 import Link from "next/link";
-import { Building2 } from "lucide-react";
+import { ChartNoAxesCombined } from "lucide-react";
 import { siteConfig } from "../../lib/site-config";
 
-const companyLinks = [
-  ["About the company", "/about/"],
+const platformLinks = [
+  ["Markets", "/#markets"],
   ["RAO TRADE", "/rao-trade/"],
-  ["Contact & enquiries", "/contact/"],
+  ["Trading education", "/learn/"],
+  ["Company", "/about/"],
 ];
 
-const policyLinks = [
+const legalLinks = [
   ["Privacy policy", "/privacy-policy/"],
   ["Terms & conditions", "/terms-and-conditions/"],
-  ["Refund policy", "/refund-policy/"],
-  ["Cancellation policy", "/cancellation-policy/"],
-  ["Shipping & delivery", "/shipping-delivery-policy/"],
-  ["Disclaimer", "/disclaimer/"],
+  ["Risk disclosure", "/risk-disclosure/"],
+  ["Crypto risk", "/crypto-risk-disclosure/"],
+  ["Market data disclaimer", "/market-data-disclaimer/"],
+  ["General disclaimer", "/disclaimer/"],
 ];
 
 export default function SiteFooter() {
   return (
-    <footer className="bg-[#101f37] text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-[1.2fr_.8fr_1.1fr] md:py-14 lg:px-10">
+    <footer className="border-t border-white/[.07] bg-[#0b1220] text-white">
+      <div className="mx-auto grid max-w-7xl gap-9 px-5 py-11 sm:px-8 md:grid-cols-[1.2fr_.8fr_1fr] lg:px-10">
         <div>
           <Link href="/" className="inline-flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-lg bg-emerald-300/10 text-emerald-200">
-              <Building2 size={20} />
+            <span className="grid h-10 w-10 place-items-center rounded-xl border border-emerald-200/15 bg-emerald-300/[.09] text-emerald-200">
+              <ChartNoAxesCombined size={19} />
             </span>
-            <span className="text-[12px] font-black tracking-[.08em]">
-              GIYANSH GLOBAL SERVICE
+            <span className="text-[12px] font-black tracking-[.12em]">
+              RAO TRADE
             </span>
           </Link>
-          <p className="mt-5 max-w-sm text-sm leading-7 text-slate-300">
-            RAO TRADE is the company’s separate trading brand. We publish
-            business details as they are verified.
+          <p className="mt-4 max-w-sm text-sm leading-6 text-slate-400">
+            A financial market information and education brand operated under{" "}
+            {siteConfig.companyName}.
           </p>
-          <p className="mt-3 text-xs leading-5 text-slate-400">
-            Catalogue, availability and trading terms are subject to
-            confirmation.
+          <p className="mt-3 max-w-sm text-xs leading-5 text-slate-500">
+            Market data is not connected. No brokerage, exchange, custody,
+            payment or investment-advisory service is enabled.
           </p>
           {siteConfig.contact.email && (
             <a
@@ -49,16 +50,18 @@ export default function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="text-sm font-bold text-white">Company</h2>
+          <h2 className="text-xs font-bold uppercase tracking-[.12em] text-slate-300">
+            Platform
+          </h2>
           <nav
             className="mt-4 grid justify-items-start gap-3"
-            aria-label="Company links"
+            aria-label="Platform links"
           >
-            {companyLinks.map(([label, href]) => (
+            {platformLinks.map(([label, href]) => (
               <Link
                 key={href}
                 href={href}
-                className="text-sm text-slate-300 transition hover:text-white"
+                className="text-sm text-slate-400 transition hover:text-white"
               >
                 {label}
               </Link>
@@ -67,16 +70,18 @@ export default function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="text-sm font-bold text-white">Policies & information</h2>
+          <h2 className="text-xs font-bold uppercase tracking-[.12em] text-slate-300">
+            Disclosures
+          </h2>
           <nav
             className="mt-4 grid grid-cols-2 justify-items-start gap-x-4 gap-y-3"
-            aria-label="Policies"
+            aria-label="Legal disclosures"
           >
-            {policyLinks.map(([label, href]) => (
+            {legalLinks.map(([label, href]) => (
               <Link
                 key={href}
                 href={href}
-                className="text-xs leading-5 text-slate-300 transition hover:text-white sm:text-sm"
+                className="text-xs leading-5 text-slate-400 transition hover:text-white sm:text-sm"
               >
                 {label}
               </Link>
@@ -84,11 +89,9 @@ export default function SiteFooter() {
           </nav>
         </div>
       </div>
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-4 text-xs leading-5 text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
-          <p>
-            This website does not currently take product orders or payments.
-          </p>
+      <div className="border-t border-white/[.07]">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-4 text-[10px] leading-5 text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+          <p>Information only. Data may be unavailable, delayed or indicative when enabled.</p>
           <p>
             © {new Date().getFullYear()} {siteConfig.companyName}
           </p>

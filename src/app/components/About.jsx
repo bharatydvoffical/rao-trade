@@ -16,8 +16,8 @@ export default function About() {
         <div>
           <p className="leading-7 text-slate-600">
             GIYANSH GLOBAL SERVICE is the company behind RAO TRADE, its
-            separate trading brand. Specific activities and product details
-            will be shared once verified.
+            financial market information and education brand. Other company
+            activities and legal details will be shared once verified.
           </p>
           <Link
             href="/about/"

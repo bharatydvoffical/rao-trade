@@ -9,5 +9,3 @@ export const siteConfig = {
     address: "",
   },
 };
-
-export const productCategories = [];

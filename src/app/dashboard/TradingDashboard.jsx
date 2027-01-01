@@ -312,7 +312,7 @@ export default function TradingDashboard() {
                 {[
                   ["Demo balance", "₹10,000.00", WalletCards],
                   ["Practice orders", String(practiceOrders.length), Activity],
-                  ["Watchlist", String(markets.length), TrendingUp],
+                  ["Practice instruments", String(markets.length), TrendingUp],
                 ].map(([label, value, Icon]) => (
                   <article key={label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                     <div className="flex items-center justify-between">
@@ -330,7 +330,7 @@ export default function TradingDashboard() {
                 <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h2 className="font-black text-slate-950">Watchlist</h2>
+                      <h2 className="font-black text-slate-950">Sample instruments</h2>
                       <p className="mt-1 text-xs text-slate-500">Illustrative sample quotes</p>
                     </div>
                     <BarChart3 size={19} className="text-blue-700" />

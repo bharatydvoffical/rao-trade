@@ -5,23 +5,23 @@ const siteUrl = "https://giyanshglobalservice.online";
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "GIYANSH GLOBAL SERVICE | RAO TRADE",
-    template: "%s | GIYANSH GLOBAL SERVICE",
+    default: "RAO TRADE | Financial Market Information",
+    template: "%s | RAO TRADE",
   },
   description:
-    "GIYANSH GLOBAL SERVICE is the company behind RAO TRADE, its separate trading brand. Explore company information and the RAO TRADE catalogue.",
+    "RAO TRADE is a financial market information and education brand of GIYANSH GLOBAL SERVICE. Market prices are unavailable until a licensed provider is configured.",
   openGraph: {
     type: "website",
-    siteName: "GIYANSH GLOBAL SERVICE",
-    title: "GIYANSH GLOBAL SERVICE | RAO TRADE",
+    siteName: "RAO TRADE",
+    title: "RAO TRADE | Financial Market Information",
     description:
-      "Meet GIYANSH GLOBAL SERVICE and discover RAO TRADE, its separate trading brand.",
+      "Financial market information and education from RAO TRADE. Market data is unavailable until a licensed provider is configured.",
   },
   twitter: {
     card: "summary",
-    title: "GIYANSH GLOBAL SERVICE | RAO TRADE",
+    title: "RAO TRADE | Financial Market Information",
     description:
-      "Meet GIYANSH GLOBAL SERVICE and discover RAO TRADE, its separate trading brand.",
+      "Financial market information and education. No live feed is currently connected.",
   },
 };
 

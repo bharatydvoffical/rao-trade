@@ -1,41 +1,91 @@
-"use client";
+import Link from "next/link";
+import {
+  ArrowLeft,
+  Database,
+  FileText,
+  LockKeyhole,
+  Newspaper,
+  Users,
+} from "lucide-react";
 
-import { useState } from "react";
-import { Ban, CheckCircle2, Search, Users } from "lucide-react";
+export const metadata = {
+  title: "Admin Services Status",
+  description:
+    "Status of RAO TRADE administration services. User and content management are not enabled.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 
-const initialUsers = [
-  { name: "Aarav Sharma", email: "aarav@example.com", kyc: "Pending" },
-  { name: "Neha Rao", email: "neha@example.com", kyc: "Verified" },
-  { name: "Karan Singh", email: "karan@example.com", kyc: "Pending" },
+const adminServices = [
+  {
+    icon: Users,
+    title: "User and access management",
+    detail: "Unavailable until a secure identity provider and role checks are configured.",
+  },
+  {
+    icon: Database,
+    title: "Market data providers",
+    detail: "No provider is configured. API credentials must remain server-side.",
+  },
+  {
+    icon: Newspaper,
+    title: "News and educational content",
+    detail: "No CMS or publishing backend is connected.",
+  },
+  {
+    icon: FileText,
+    title: "Support enquiries",
+    detail: "No enquiry-management backend is connected.",
+  },
 ];
 
 export default function AdminPage() {
-  const [users, setUsers] = useState(initialUsers);
-  const [query, setQuery] = useState("");
-  const visible = users.filter((user) => `${user.name} ${user.email}`.toLowerCase().includes(query.toLowerCase()));
-
-  function setKyc(email, value) {
-    setUsers(users.map((user) => user.email === email ? { ...user, kyc: value } : user));
-  }
-
   return (
-    <main className="min-h-screen bg-[#f4f7fb] p-4 text-[#13233a] sm:p-8">
-      <div className="mx-auto max-w-[1100px]">
-        <div className="flex items-center justify-between"><div><p className="text-sm font-bold text-[#8794a5]">Rao Trade</p><h1 className="mt-1 text-3xl font-black">Admin console</h1></div><span className="rounded-full bg-[#edf4ff] px-4 py-2 text-sm font-black text-[#1d66f5]">Demo environment</span></div>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {[["Total users", "248"], ["Pending KYC", "12"], ["Demo orders", "1,406"]].map(([label, value]) => <div key={label} className="rounded-[20px] border border-[#e5eaf1] bg-white p-6"><p className="text-sm text-[#8794a5]">{label}</p><p className="mt-2 text-3xl font-black">{value}</p></div>)}
-        </div>
-        <section className="mt-6 rounded-[24px] border border-[#e5eaf1] bg-white p-5">
-          <div className="mb-5 flex items-center gap-3 rounded-xl border border-[#dfe6ef] px-4"><Search size={18} className="text-[#8794a5]" /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search users" className="h-12 min-w-0 flex-1 text-sm outline-none" /></div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="text-xs uppercase tracking-[.12em] text-[#8794a5]"><tr><th className="pb-4">User</th><th className="pb-4">KYC</th><th className="pb-4 text-right">Actions</th></tr></thead>
-              <tbody>
-                {visible.map((user) => <tr key={user.email} className="border-t border-[#edf1f6]"><td className="py-4"><div className="flex items-center gap-3"><span className="grid h-9 w-9 place-items-center rounded-full bg-[#edf4ff]"><Users size={16} /></span><div><p className="font-bold">{user.name}</p><p className="text-xs text-[#8794a5]">{user.email}</p></div></div></td><td><span className={`rounded-full px-3 py-1 text-xs font-bold ${user.kyc === "Verified" ? "bg-[#def8ea] text-[#1c9c64]" : "bg-[#fff1d6] text-[#a56c00]"}`}>{user.kyc}</span></td><td><div className="flex justify-end gap-2"><button onClick={() => setKyc(user.email, "Verified")} title="Approve" className="grid h-9 w-9 place-items-center rounded-lg border border-[#dfe6ef] text-[#1c9c64]"><CheckCircle2 size={17} /></button><button onClick={() => setKyc(user.email, "Rejected")} title="Reject" className="grid h-9 w-9 place-items-center rounded-lg border border-[#dfe6ef] text-[#ff6b6b]"><Ban size={17} /></button></div></td></tr>)}
-              </tbody>
-            </table>
+    <main className="min-h-screen bg-[#080d17] px-5 py-12 text-white sm:px-8 sm:py-16">
+      <div className="mx-auto max-w-5xl">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-400 transition hover:text-white"
+        >
+          <ArrowLeft size={16} /> Back to RAO TRADE
+        </Link>
+        <div className="mt-9 flex flex-wrap items-start justify-between gap-5">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[.18em] text-emerald-300">
+              GIYANSH GLOBAL SERVICE · RAO TRADE
+            </p>
+            <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+              Administration services
+            </h1>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">
+              This is a setup-status page, not an authenticated admin console.
+              No customer records, credentials or fictitious user statistics
+              are displayed.
+            </p>
           </div>
-        </section>
+          <span className="inline-flex items-center gap-2 rounded-full border border-amber-300/20 bg-amber-300/[.06] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.12em] text-amber-200">
+            <LockKeyhole size={13} /> Not enabled
+          </span>
+        </div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {adminServices.map(({ icon: Icon, title, detail }) => (
+            <article
+              key={title}
+              className="rounded-2xl border border-white/[.08] bg-[#0d1522] p-5 sm:p-6"
+            >
+              <Icon size={20} className="text-emerald-300" />
+              <h2 className="mt-4 text-sm font-bold">{title}</h2>
+              <p className="mt-2 text-xs leading-5 text-slate-500">{detail}</p>
+            </article>
+          ))}
+        </div>
+        <p className="mt-6 rounded-xl border border-white/[.08] bg-white/[.025] p-4 text-xs leading-5 text-slate-400">
+          Enable admin functions only after server-side authentication,
+          authorisation, audit logging and persistent storage are implemented
+          and reviewed.
+        </p>
       </div>
     </main>
   );

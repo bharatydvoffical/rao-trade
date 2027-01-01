@@ -54,10 +54,10 @@ export default function AboutPage() {
             </h2>
             <p className="mt-5 leading-7 text-slate-600">
               GIYANSH GLOBAL SERVICE is the main company. RAO TRADE operates as
-              a separate trading brand under it. The specific products,
-              sourcing arrangements, service scope, operating locations and
-              fulfilment arrangements have not been supplied for this website
-              and are intentionally not represented as established facts.
+              a financial market information and education brand under it.
+              Other company activities, registration details and operating
+              locations have not been supplied for this website and are
+              intentionally not represented as established facts.
             </p>
             <p className="mt-4 leading-7 text-slate-600">
               As verified information becomes available, it can be added to the

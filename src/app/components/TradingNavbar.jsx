@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowUpRight, Building2, Menu, X } from "lucide-react";
+import { ArrowUpRight, ChartNoAxesCombined, Menu, X } from "lucide-react";
 
 const navigation = [
+  ["Markets", "/#markets"],
+  ["Instruments", "/#categories"],
+  ["Education", "/learn/"],
   ["Company", "/about/"],
-  ["RAO TRADE", "/rao-trade/"],
-  ["Catalogue", "/rao-trade/#catalogue"],
 ];
 
 export default function TradingNavbar() {
@@ -15,23 +16,23 @@ export default function TradingNavbar() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 text-slate-900 shadow-[0_5px_24px_rgba(15,23,42,.04)] backdrop-blur-xl">
-      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-3 px-5 sm:px-8 lg:px-10">
+    <header className="sticky top-0 z-50 border-b border-white/[.07] bg-[#0b1220]/95 text-white shadow-[0_6px_26px_rgba(0,0,0,.22)] backdrop-blur-xl">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-5 sm:px-8 lg:px-10">
         <Link
           href="/"
           className="group flex min-w-0 items-center gap-3"
           onClick={closeMenu}
-          aria-label="GIYANSH GLOBAL SERVICE home"
+          aria-label="RAO TRADE market dashboard"
         >
-          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#142b40] text-emerald-200 transition group-hover:bg-[#1b3b50]">
-            <Building2 size={21} strokeWidth={1.8} />
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-emerald-200/15 bg-emerald-300/[.09] text-emerald-200 transition group-hover:bg-emerald-300/[.15]">
+            <ChartNoAxesCombined size={20} strokeWidth={2} />
           </span>
           <span className="min-w-0">
-            <span className="block truncate text-[12px] font-black leading-tight tracking-[.08em] text-[#14243b] sm:text-[13px]">
-              GIYANSH GLOBAL SERVICE
+            <span className="block text-[13px] font-black leading-tight tracking-[.12em]">
+              RAO TRADE
             </span>
-            <span className="mt-1 block text-[9px] font-bold uppercase tracking-[.17em] text-[#39716d]">
-              RAO TRADE · Trading brand
+            <span className="mt-1 block truncate text-[9px] font-semibold tracking-[.05em] text-slate-500">
+              A brand of GIYANSH GLOBAL SERVICE
             </span>
           </span>
         </Link>
@@ -44,38 +45,36 @@ export default function TradingNavbar() {
             <Link
               key={href}
               href={href}
-              className="rounded-lg px-3 py-2.5 text-[13px] font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-[#24645f] lg:px-4"
+              className="rounded-lg px-3 py-2.5 text-[12px] font-semibold text-slate-400 transition hover:bg-white/[.05] hover:text-white lg:px-3.5"
             >
               {label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden shrink-0 md:block">
-          <Link
-            href="/contact/"
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#173c47] px-4 text-sm font-bold text-white transition hover:bg-[#245662]"
-          >
-            Enquire <ArrowUpRight size={15} />
-          </Link>
-        </div>
+        <Link
+          href="/login/"
+          className="hidden h-10 shrink-0 items-center gap-2 rounded-lg bg-emerald-300 px-4 text-xs font-bold text-[#07121b] transition hover:bg-emerald-200 sm:inline-flex"
+        >
+          Practice demo <ArrowUpRight size={14} />
+        </Link>
 
         <button
           type="button"
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-slate-800 transition hover:border-[#a7c8c4] hover:text-[#24645f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24645f] md:hidden"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10 text-slate-200 transition hover:bg-white/[.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-300 sm:hidden"
           onClick={() => setMenuOpen((open) => !open)}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
         >
-          {menuOpen ? <X size={21} /> : <Menu size={21} />}
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
       {menuOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-slate-100 bg-white px-5 pb-4 pt-2 shadow-lg shadow-slate-900/5 sm:px-8 md:hidden"
+          className="border-t border-white/[.07] bg-[#0b1220] px-5 pb-4 pt-2 sm:hidden"
         >
           <nav className="grid gap-1" aria-label="Mobile navigation">
             {navigation.map(([label, href]) => (
@@ -83,18 +82,18 @@ export default function TradingNavbar() {
                 key={href}
                 href={href}
                 onClick={closeMenu}
-                className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 transition hover:bg-[#f1f6f5] hover:text-[#24645f]"
+                className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-300 transition hover:bg-white/[.05] hover:text-white"
               >
                 {label}
               </Link>
             ))}
           </nav>
           <Link
-            href="/contact/"
+            href="/login/"
             onClick={closeMenu}
-            className="mt-2 flex h-11 items-center justify-center gap-2 rounded-lg bg-[#173c47] text-sm font-bold text-white transition hover:bg-[#245662]"
+            className="mt-2 flex h-11 items-center justify-center gap-2 rounded-lg bg-emerald-300 text-sm font-bold text-[#07121b]"
           >
-            Business enquiries <ArrowUpRight size={15} />
+            Open practice demo <ArrowUpRight size={15} />
           </Link>
         </div>
       )}

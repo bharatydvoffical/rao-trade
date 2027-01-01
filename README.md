@@ -1,12 +1,8 @@
-# GIYANSH GLOBAL SERVICE · RAO TRADE
+# RAO TRADE · GIYANSH GLOBAL SERVICE
 
-The public website presents GIYANSH GLOBAL SERVICE as the company and RAO TRADE as its separate trading brand. The catalogue and contact channels intentionally remain unpopulated until verified information is supplied.
-
-The project also retains legacy educational demo routes. Those are separate from the company and trading-brand pages and do not represent live trading services.
+RAO TRADE is the financial market information and education brand operated under GIYANSH GLOBAL SERVICE.
 
 ## Development
-
-Install dependencies and start the local development server:
 
 ```bash
 npm ci
@@ -15,7 +11,7 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Checks
+## Validation
 
 ```bash
 npm run lint
@@ -23,19 +19,22 @@ npm test
 npm run build
 ```
 
-The GitHub Pages workflow runs lint, tests, and a static build on pushes to `main`.
+GitHub Actions runs lint, tests and a production build on pushes and pull requests to `main`. Production hosting is intended for a Node.js Next.js host such as Vercel; the CI workflow does not deploy to GitHub Pages.
 
-## Updating company information
+## Market data and service status
 
-- Add verified contact details and product catalogue entries in `src/lib/site-config.js`.
-- Catalogue entries use `{ category, name, description, image, imageAlt }`; use a verified local image path or leave `image` empty.
-- The static enquiry form opens a visitor's email application after a verified business email is configured; the website does not send or store submissions.
-- Add only verified catalogue names, descriptions, image paths, and image alt text. No product, delivery, export, address, or contact details are assumed.
-- The policy pages are preliminary drafts. Confirm actual business practices and obtain appropriate legal review before using them for commercial transactions.
-- `src/app/sitemap.js` and `src/app/robots.js` provide static SEO routes for the configured domain.
+- No licensed market-data provider is configured. The dashboard therefore shows no prices, changes, volume, news or charts as live market data.
+- `GET /api/market/snapshot` currently returns `503` with an explicit `not_configured` status and an empty quote list.
+- `src/lib/market-data.js` contains the instrument catalogue and a quote normalizer. Provider adapters must normalize source, timestamp, currency and `realtime`, `delayed` or `indicative` status before returning any quote.
+- Provider credentials must be stored as server-side environment variables in the hosting provider. Never expose them in client code.
+- There is no broker integration, order execution, exchange, custody, payment handling or investment-advisory functionality.
+- The watchlist is stored locally in the current browser only. Registration, persistent portfolios, alerts, user administration, CMS and support management are inactive until secure identity and database providers are selected and implemented.
+- The practice workspace is a separate local demo and does not create a real user account or send orders.
 
-## Legacy demo behavior
+## Hosting
 
-- The demo may store practice activity in the browser's local storage.
-- Sample market values are illustrative and not live market data or recommendations.
-- The demo does not execute broker orders or process payments.
+Connect this repository to a Vercel project and deploy to a Vercel-provided URL first. Add the custom domain only after verifying the server deployment and TLS. No DNS records are changed by this project.
+
+## Legal content
+
+Privacy, terms and risk disclosures are preliminary drafts. Confirm the operating entity, provider licences, data flows and actual services, and obtain appropriate legal review before enabling regulated or commercial functionality.
