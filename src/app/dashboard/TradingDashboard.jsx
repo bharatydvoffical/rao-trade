@@ -18,6 +18,7 @@ import {
 import {
   DEMO_NAME_STORAGE_KEY,
   DEMO_SESSION_STORAGE_KEY,
+  createPracticeOrder,
   getDemoStorageSnapshot,
   getServerDemoStorageSnapshot,
   notifyDemoStorageChanged,
@@ -151,13 +152,12 @@ export default function TradingDashboard() {
       return;
     }
 
-    const order = {
-      id: `${Date.now()}-${practiceOrders.length}`,
+    const order = createPracticeOrder({
+      amount: parsedAmount,
+      orderCount: practiceOrders.length,
       side,
       symbol: selectedMarket.symbol,
-      amount: parsedAmount,
-      time: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
-    };
+    });
 
     try {
       savePracticeOrders(window.localStorage, [order, ...practiceOrders]);
