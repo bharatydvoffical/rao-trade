@@ -3,9 +3,12 @@ import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
+  ChartCandlestick,
   ChartNoAxesCombined,
   CircleDollarSign,
+  CircleGauge,
   GraduationCap,
+  MoveHorizontal,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
@@ -17,28 +20,58 @@ const learningPaths = [
     icon: BookOpen,
     title: "Market fundamentals",
     description:
-      "Understand how markets work, key terms, and the basics of different asset classes.",
+      "Learn how exchanges, common instruments, price quotes, and basic order types fit together.",
+    topics: ["Markets & instruments", "Quotes & spreads", "Order types"],
   },
   {
     number: "02",
     icon: ChartNoAxesCombined,
-    title: "Read the charts",
+    title: "Read charts with context",
     description:
-      "Explore price action, chart patterns, and technical analysis at your own pace.",
+      "Study candlesticks, trends, and price zones as ways to describe market movement—not predict it.",
+    topics: ["Candlesticks", "Trend context", "Price zones"],
   },
   {
     number: "03",
     icon: ShieldCheck,
-    title: "Manage risk",
+    title: "Build risk awareness",
     description:
-      "Learn why position sizing, a plan, and discipline matter in every market.",
+      "Explore position sizing and planning in a demo setting, while remembering that losses cannot be eliminated.",
+    topics: ["Position sizing", "Potential loss", "Trading plan"],
   },
 ];
 
 const platformFeatures = [
-  ["Practice without pressure", "Use a demo balance to explore the trading workspace."],
-  ["Learn as you go", "Build your knowledge with approachable, structured lessons."],
-  ["Keep risk in focus", "Understand that every market decision involves risk."],
+  ["Simulated practice", "Explore the workspace with virtual funds—no deposits or real trades."],
+  ["Structured learning", "Move from market mechanics to chart reading and risk basics."],
+  ["Responsible by design", "Learn about uncertainty, discipline, and the risk of loss."],
+];
+
+const tradingConcepts = [
+  {
+    icon: ChartCandlestick,
+    title: "Candlesticks",
+    description:
+      "Each candle summarizes opening, closing, high, and low prices over a selected time interval.",
+  },
+  {
+    icon: MoveHorizontal,
+    title: "Support & resistance",
+    description:
+      "Explore historical price areas where movement slowed or changed. These zones are context, not guarantees.",
+  },
+  {
+    icon: CircleDollarSign,
+    title: "Market & limit orders",
+    description:
+      "A market order seeks the best available price; a limit order sets a price, but may not execute.",
+  },
+  {
+    icon: CircleGauge,
+    title: "Risk management",
+    description:
+      "Study how position size and a plan affect potential losses. Risk controls cannot remove market risk.",
+  },
 ];
 
 export default function Home() {
@@ -132,9 +165,9 @@ export default function Home() {
               Trading education, without the noise.
             </h2>
             <p className="mt-5 leading-7 text-slate-600">
-              Rao Trade helps new learners make sense of the markets through
-              clear explanations and a simulated practice space. Start with
-              the basics, take your time, and keep risk in perspective.
+              Rao Trade offers a clear introduction to market mechanics, chart
+              analysis, and risk awareness. Learn the language of trading first,
+              then explore concepts using a simulated practice space.
             </p>
             <Link href="/login/" className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-blue-700 hover:text-blue-900">
               Explore your practice account <ArrowRight size={16} />
@@ -177,16 +210,46 @@ export default function Home() {
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-black uppercase tracking-[.18em] text-blue-700">Your learning path</p>
             <h2 className="mt-3 text-3xl font-black tracking-[-.035em] text-slate-950 sm:text-4xl">Start with the essentials</h2>
-            <p className="mt-4 leading-7 text-slate-600">Build a foundation before exploring a simulated trade.</p>
+            <p className="mt-4 leading-7 text-slate-600">A step-by-step foundation, from how markets work to responsible demo practice.</p>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {learningPaths.map(({ number, icon: Icon, title, description }) => (
-              <article key={number} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:p-7">
+            {learningPaths.map(({ number, icon: Icon, title, description, topics }) => (
+              <article key={number} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:p-7">
                 <div className="flex items-center justify-between">
                   <span className="grid h-12 w-12 place-items-center rounded-xl bg-blue-50 text-blue-700"><Icon size={23} /></span>
                   <span className="text-sm font-black tracking-[.12em] text-slate-300">{number}</span>
                 </div>
                 <h3 className="mt-6 text-xl font-black text-slate-900">{title}</h3>
+                <p className="mt-3 text-sm leading-7 text-slate-600">{description}</p>
+                <ul className="mt-5 flex flex-wrap gap-2">
+                  {topics.map((topic) => (
+                    <li key={topic} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">{topic}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="concepts" className="scroll-mt-24 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-black uppercase tracking-[.18em] text-blue-700">Trading concepts</p>
+            <h2 className="mt-3 text-3xl font-black tracking-[-.035em] text-slate-950 sm:text-4xl">
+              Understand the ideas behind the charts
+            </h2>
+            <p className="mt-4 leading-7 text-slate-600">
+              Start with these core topics, explained for learning—not as signals or trading advice.
+            </p>
+          </div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {tradingConcepts.map(({ icon: Icon, title, description }) => (
+              <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-blue-50 text-blue-700">
+                  <Icon size={23} />
+                </span>
+                <h3 className="mt-5 text-lg font-black text-slate-900">{title}</h3>
                 <p className="mt-3 text-sm leading-7 text-slate-600">{description}</p>
               </article>
             ))}
@@ -200,8 +263,8 @@ export default function Home() {
             <p className="text-xs font-black uppercase tracking-[.18em] text-blue-200">Simulated trading</p>
             <h2 className="mt-3 max-w-2xl text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl">Put your learning into practice—without real money.</h2>
             <p className="mt-4 max-w-2xl leading-7 text-blue-100">
-              Try the demo workspace with a virtual balance. Practice tools are
-              for learning only; no real trades or payments are processed.
+              Explore market concepts with a virtual balance. Demo activity is
+              simulated; no real trades, deposits, or payouts are processed.
             </p>
           </div>
           <Link href="/login/" className="inline-flex h-13 items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-black text-blue-800 transition hover:bg-blue-50">
@@ -210,14 +273,56 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-slate-200 bg-white py-8">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-          <Link href="/" className="font-black tracking-[.12em] text-slate-900">RAO TRADE</Link>
-          <p className="text-xs leading-5 text-slate-500">
-            Educational content and simulated tools only. Trading involves risk;
-            this is not investment advice.
-          </p>
-          <p className="text-xs text-slate-500">© {new Date().getFullYear()} Rao Trade</p>
+      <footer className="bg-[#08152b] text-white">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_.7fr_.7fr] md:py-16 lg:px-8">
+          <div>
+            <Link href="/" className="inline-flex items-center gap-3">
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-600 text-white">
+                <ChartNoAxesCombined size={22} strokeWidth={2.3} />
+              </span>
+              <span className="text-sm font-black tracking-[.12em]">RAO TRADE</span>
+            </Link>
+            <p className="mt-5 max-w-sm text-sm leading-7 text-slate-300">
+              Clear, approachable education for understanding markets and
+              practising with simulated tools.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-sm font-bold text-white">Explore</h2>
+            <nav className="mt-4 grid justify-items-start gap-3" aria-label="Footer navigation">
+              {[
+                ["About", "#about"],
+                ["Learning path", "#learning"],
+                ["Trading concepts", "#concepts"],
+                ["Practice", "#practice"],
+              ].map(([label, href]) => (
+                <a key={href} href={href} className="text-sm text-slate-300 transition hover:text-white">
+                  {label}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          <div>
+            <h2 className="text-sm font-bold text-white">Get started</h2>
+            <p className="mt-4 text-sm leading-6 text-slate-300">
+              Explore the demo workspace and learn at your own pace.
+            </p>
+            <Link href="/login/" className="mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-bold text-white transition hover:bg-blue-500">
+              Open demo <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+
+        <div className="border-t border-white/10">
+          <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+            <p className="text-xs leading-5 text-slate-400">
+              Educational content and simulated tools only. Trading involves risk;
+              this is not financial or investment advice.
+            </p>
+            <p className="shrink-0 text-xs text-slate-400">© {new Date().getFullYear()} Rao Trade</p>
+          </div>
         </div>
       </footer>
     </main>
