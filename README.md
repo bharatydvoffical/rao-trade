@@ -1,6 +1,8 @@
-# Rao Trade
+# GIYANSH GLOBAL SERVICE · RAO TRADE
 
-Rao Trade is an educational trading-concepts website with a simulated practice dashboard. It is a static demo, not a live trading service: sample market data is illustrative, practice activity stays in browser storage, and no broker orders, payments, or KYC are processed.
+The public website presents GIYANSH GLOBAL SERVICE as the company and RAO TRADE as its separate trading brand. The catalogue and contact channels intentionally remain unpopulated until verified information is supplied.
+
+The project also retains legacy educational demo routes. Those are separate from the company and trading-brand pages and do not represent live trading services.
 
 ## Development
 
@@ -23,9 +25,17 @@ npm run build
 
 The GitHub Pages workflow runs lint, tests, and a static build on pushes to `main`.
 
-## Demo behavior
+## Updating company information
 
-- Demo session, optional display name, and practice activity are stored locally in the browser.
-- Clearing the browser's site data removes this demo state.
-- Market quotes and chart values are sample content, not live data or recommendations.
-- Privacy and terms pages describe the current prototype and require review for the operating entity and jurisdiction before any commercial launch.
+- Add verified contact details and product catalogue entries in `src/lib/site-config.js`.
+- Catalogue entries use `{ category, name, description, image, imageAlt }`; use a verified local image path or leave `image` empty.
+- The static enquiry form opens a visitor's email application after a verified business email is configured; the website does not send or store submissions.
+- Add only verified catalogue names, descriptions, image paths, and image alt text. No product, delivery, export, address, or contact details are assumed.
+- The policy pages are preliminary drafts. Confirm actual business practices and obtain appropriate legal review before using them for commercial transactions.
+- `src/app/sitemap.js` and `src/app/robots.js` provide static SEO routes for the configured domain.
+
+## Legacy demo behavior
+
+- The demo may store practice activity in the browser's local storage.
+- Sample market values are illustrative and not live market data or recommendations.
+- The demo does not execute broker orders or process payments.

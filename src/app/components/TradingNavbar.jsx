@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, ChartNoAxesCombined, Menu, X } from "lucide-react";
+import { ArrowUpRight, Building2, Menu, X } from "lucide-react";
 
 const navigation = [
-  ["About", "/#about"],
-  ["Learning path", "/#learning"],
-  ["Concepts", "/#concepts"],
-  ["Practice", "/#practice"],
+  ["Company", "/about/"],
+  ["RAO TRADE", "/rao-trade/"],
+  ["Catalogue", "/rao-trade/#catalogue"],
 ];
 
 export default function TradingNavbar() {
@@ -16,38 +15,54 @@ export default function TradingNavbar() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 text-slate-900 shadow-[0_8px_28px_rgba(15,23,42,.06)] backdrop-blur-xl">
-      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-2 px-4 sm:gap-5 sm:px-6 lg:px-8">
-        <Link href="/" className="group flex shrink-0 items-center gap-3" onClick={closeMenu} aria-label="Rao Trade home">
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-700 text-white shadow-md shadow-blue-900/15 transition group-hover:bg-blue-800">
-            <ChartNoAxesCombined size={22} strokeWidth={2.3} />
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 text-slate-900 shadow-[0_5px_24px_rgba(15,23,42,.04)] backdrop-blur-xl">
+      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-3 px-5 sm:px-8 lg:px-10">
+        <Link
+          href="/"
+          className="group flex min-w-0 items-center gap-3"
+          onClick={closeMenu}
+          aria-label="GIYANSH GLOBAL SERVICE home"
+        >
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#142b40] text-emerald-200 transition group-hover:bg-[#1b3b50]">
+            <Building2 size={21} strokeWidth={1.8} />
           </span>
-          <span>
-            <span className="block text-[15px] font-black leading-none tracking-[.12em] text-slate-950">RAO TRADE</span>
-            <span className="mt-1.5 block text-[9px] font-bold uppercase tracking-[.16em] text-slate-500">Trading education</span>
+          <span className="min-w-0">
+            <span className="block truncate text-[12px] font-black leading-tight tracking-[.08em] text-[#14243b] sm:text-[13px]">
+              GIYANSH GLOBAL SERVICE
+            </span>
+            <span className="mt-1 block text-[9px] font-bold uppercase tracking-[.17em] text-[#39716d]">
+              RAO TRADE · Trading brand
+            </span>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1 rounded-full border border-slate-200/80 bg-slate-50/80 p-1 md:flex" aria-label="Main navigation">
+        <nav
+          className="hidden items-center gap-1 md:flex"
+          aria-label="Main navigation"
+        >
           {navigation.map(([label, href]) => (
-            <a key={href} href={href} className="rounded-full px-3 py-2 text-[13px] font-semibold text-slate-600 transition hover:bg-white hover:text-blue-700 hover:shadow-sm lg:px-4">
+            <Link
+              key={href}
+              href={href}
+              className="rounded-lg px-3 py-2.5 text-[13px] font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-[#24645f] lg:px-4"
+            >
               {label}
-            </a>
+            </Link>
           ))}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2 sm:gap-4">
-          <Link href="/login/" className="hidden text-sm font-bold text-slate-600 transition hover:text-blue-700 sm:inline-flex">Log in</Link>
-          <Link href="/login/" className="inline-flex h-10 items-center gap-2 rounded-lg bg-blue-700 px-3 text-sm font-bold text-white shadow-md shadow-blue-900/15 transition hover:-translate-y-0.5 hover:bg-blue-800 sm:px-4">
-            <span className="sm:hidden">Demo</span>
-            <span className="hidden sm:inline">Try the demo</span>
-            <ArrowRight size={15} />
+        <div className="hidden shrink-0 md:block">
+          <Link
+            href="/contact/"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#173c47] px-4 text-sm font-bold text-white transition hover:bg-[#245662]"
+          >
+            Enquire <ArrowUpRight size={15} />
           </Link>
         </div>
 
         <button
           type="button"
-          className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-slate-800 transition hover:border-blue-200 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:hidden"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-slate-800 transition hover:border-[#a7c8c4] hover:text-[#24645f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24645f] md:hidden"
           onClick={() => setMenuOpen((open) => !open)}
           aria-expanded={menuOpen}
           aria-controls="mobile-navigation"
@@ -58,22 +73,29 @@ export default function TradingNavbar() {
       </div>
 
       {menuOpen && (
-        <div id="mobile-navigation" className="border-t border-slate-100 bg-white px-4 pb-4 pt-2 shadow-lg shadow-slate-900/5 sm:hidden">
+        <div
+          id="mobile-navigation"
+          className="border-t border-slate-100 bg-white px-5 pb-4 pt-2 shadow-lg shadow-slate-900/5 sm:px-8 md:hidden"
+        >
           <nav className="grid gap-1" aria-label="Mobile navigation">
             {navigation.map(([label, href]) => (
-              <a key={href} href={href} onClick={closeMenu} className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 transition hover:bg-blue-50 hover:text-blue-700">
+              <Link
+                key={href}
+                href={href}
+                onClick={closeMenu}
+                className="rounded-lg px-3 py-3 text-sm font-semibold text-slate-700 transition hover:bg-[#f1f6f5] hover:text-[#24645f]"
+              >
                 {label}
-              </a>
+              </Link>
             ))}
           </nav>
-          <div className="mt-2 grid grid-cols-2 gap-3">
-            <Link href="/login/" onClick={closeMenu} className="rounded-lg border border-slate-200 px-3 py-3 text-center text-sm font-bold text-slate-700 transition hover:border-blue-300 hover:text-blue-700">
-              Log in
-            </Link>
-            <Link href="/login/" onClick={closeMenu} className="flex items-center justify-center gap-2 rounded-lg bg-blue-700 px-3 py-3 text-center text-sm font-bold text-white transition hover:bg-blue-800">
-              Try demo <ArrowRight size={15} />
-            </Link>
-          </div>
+          <Link
+            href="/contact/"
+            onClick={closeMenu}
+            className="mt-2 flex h-11 items-center justify-center gap-2 rounded-lg bg-[#173c47] text-sm font-bold text-white transition hover:bg-[#245662]"
+          >
+            Business enquiries <ArrowUpRight size={15} />
+          </Link>
         </div>
       )}
     </header>

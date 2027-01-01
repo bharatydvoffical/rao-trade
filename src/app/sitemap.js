@@ -1,0 +1,25 @@
+import { siteConfig } from "../lib/site-config";
+
+const routes = [
+  "",
+  "/about/",
+  "/rao-trade/",
+  "/contact/",
+  "/privacy-policy/",
+  "/terms-and-conditions/",
+  "/refund-policy/",
+  "/cancellation-policy/",
+  "/shipping-delivery-policy/",
+  "/disclaimer/",
+];
+
+export default function sitemap() {
+  const lastModified = new Date();
+
+  return routes.map((route) => ({
+    url: `${siteConfig.domain}${route || "/"}`,
+    lastModified,
+    changeFrequency: route === "" ? "monthly" : "yearly",
+    priority: route === "" ? 1 : 0.6,
+  }));
+}

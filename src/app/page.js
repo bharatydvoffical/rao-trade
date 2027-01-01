@@ -1,279 +1,286 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
+  ArrowDownRight,
   ArrowRight,
-  BookOpen,
-  ChartCandlestick,
-  ChartNoAxesCombined,
-  CircleDollarSign,
-  CircleGauge,
-  GraduationCap,
-  MoveHorizontal,
+  BriefcaseBusiness,
+  Building2,
+  Check,
+  Globe2,
+  MoveUpRight,
+  PackageOpen,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import Navbar from "./components/TradingNavbar";
+import TradingNavbar from "./components/TradingNavbar";
 import SiteFooter from "./components/SiteFooter";
 
-const learningPaths = [
+const companyPillars = [
   {
-    number: "01",
-    icon: BookOpen,
-    title: "Market fundamentals",
+    icon: Building2,
+    title: "One company",
     description:
-      "Learn how exchanges, common instruments, price quotes, and basic order types fit together.",
-    topics: ["Markets & instruments", "Quotes & spreads", "Order types"],
+      "GIYANSH GLOBAL SERVICE is the company behind the business and its public communications.",
   },
   {
-    number: "02",
-    icon: ChartNoAxesCombined,
-    title: "Read charts with context",
+    icon: BriefcaseBusiness,
+    title: "A distinct trading brand",
     description:
-      "Study candlesticks, trends, and price zones as ways to describe market movement—not predict it.",
-    topics: ["Candlesticks", "Trend context", "Price zones"],
+      "RAO TRADE is presented as a separate trading brand operated under GIYANSH GLOBAL SERVICE.",
   },
   {
-    number: "03",
     icon: ShieldCheck,
-    title: "Build risk awareness",
+    title: "Clarity before claims",
     description:
-      "Explore position sizing and planning in a demo setting, while remembering that losses cannot be eliminated.",
-    topics: ["Position sizing", "Potential loss", "Trading plan"],
+      "Product, delivery, and business details will be shared once verified—not guessed or overstated.",
   },
 ];
 
-const platformFeatures = [
-  ["Simulated practice", "Explore the workspace with virtual funds—no deposits or real trades."],
-  ["Structured learning", "Move from market mechanics to chart reading and risk basics."],
-  ["Responsible by design", "Learn about uncertainty, discipline, and the risk of loss."],
-];
+const companyStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "GIYANSH GLOBAL SERVICE",
+  url: "https://giyanshglobalservice.online/",
+  brand: {
+    "@type": "Brand",
+    name: "RAO TRADE",
+  },
+};
 
-const tradingConcepts = [
-  {
-    icon: ChartCandlestick,
-    title: "Candlesticks",
+export const metadata = {
+  title: "GIYANSH GLOBAL SERVICE | RAO TRADE",
+  description:
+    "GIYANSH GLOBAL SERVICE is the company behind RAO TRADE, its separate trading brand. Explore company information and the RAO TRADE catalogue.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "GIYANSH GLOBAL SERVICE | RAO TRADE",
     description:
-      "Each candle summarizes opening, closing, high, and low prices over a selected time interval.",
+      "Meet GIYANSH GLOBAL SERVICE and discover RAO TRADE, its separate trading brand.",
+    url: "https://giyanshglobalservice.online/",
   },
-  {
-    icon: MoveHorizontal,
-    title: "Support & resistance",
-    description:
-      "Explore historical price areas where movement slowed or changed. These zones are context, not guarantees.",
-  },
-  {
-    icon: CircleDollarSign,
-    title: "Market & limit orders",
-    description:
-      "A market order seeks the best available price; a limit order sets a price, but may not execute.",
-  },
-  {
-    icon: CircleGauge,
-    title: "Risk management",
-    description:
-      "Study how position size and a plan affect potential losses. Risk controls cannot remove market risk.",
-  },
-];
+};
 
 export default function Home() {
   return (
     <main className="overflow-hidden bg-white text-slate-900">
-      <Navbar />
-
-      <section className="relative overflow-hidden bg-[#08152b] text-white">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,rgba(29,102,245,.28),transparent_38%),linear-gradient(120deg,#08152b_0%,#102447_100%)]" />
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[.88fr_1.12fr] lg:px-8 lg:py-24">
-          <div className="relative z-10">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-[.16em] text-blue-200">
-              <Sparkles size={15} /> Learn. Practice. Grow.
-            </span>
-            <h1 className="mt-6 max-w-2xl text-4xl font-black leading-[1.08] tracking-[-.045em] sm:text-5xl lg:text-[62px]">
-              Build your trading knowledge with confidence.
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(companyStructuredData),
+        }}
+      />
+      <TradingNavbar />
+      <section className="relative isolate overflow-hidden bg-[#101f37] text-white">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_78%_27%,rgba(39,123,114,.34),transparent_35%),radial-gradient(ellipse_at_15%_100%,rgba(60,86,133,.34),transparent_44%)]"
+        />
+        <div className="mx-auto grid min-h-[600px] max-w-7xl items-center gap-14 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.1fr_.9fr] lg:px-10 lg:py-24">
+          <div className="max-w-2xl">
+            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.06] px-4 py-2 text-[11px] font-bold uppercase tracking-[.19em] text-emerald-200">
+              <Sparkles size={14} /> A company. A distinct trading brand.
+            </p>
+            <h1 className="mt-7 text-4xl font-semibold leading-[1.08] tracking-[-.045em] sm:text-6xl">
+              Business, built on <span className="text-emerald-300">clarity.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
-              Learn market fundamentals, practise with demo tools, and develop
-              a thoughtful approach—one step at a time.
+            <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
+              GIYANSH GLOBAL SERVICE is the company. RAO TRADE is its dedicated
+              trading brand. We’re building a considered business presence
+              around verified information and straightforward communication.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/login/"
-                className="inline-flex h-13 items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 text-sm font-bold text-white shadow-lg shadow-blue-950/30 transition hover:bg-blue-500"
+                href="/rao-trade/"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-emerald-300 px-5 text-sm font-bold text-[#10243a] transition hover:bg-emerald-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                Start learning <ArrowRight size={17} />
+                Explore RAO TRADE <ArrowRight size={16} />
               </Link>
-              <a
-                href="/learn/"
-                className="inline-flex h-13 items-center justify-center rounded-xl border border-white/20 bg-white/5 px-6 text-sm font-bold text-white transition hover:bg-white/10"
+              <Link
+                href="/about/"
+                className="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/20 px-5 text-sm font-bold text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                Explore the lessons
-              </a>
+                About the company <ArrowDownRight size={16} />
+              </Link>
             </div>
-            <p className="mt-5 text-xs leading-5 text-slate-400">
-              Educational content and simulated practice only. No live trading
-              or investment advice.
+            <p className="mt-7 text-xs leading-5 text-slate-400">
+              Product scope, contact details and operating terms are being
+              confirmed. No unverified capabilities are represented here.
             </p>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[680px]">
-            <div className="absolute -inset-5 rounded-[36px] bg-blue-500/15 blur-3xl" />
-            <div className="relative overflow-hidden rounded-[24px] border border-white/10 bg-[#0d1b31] p-2 shadow-[0_32px_90px_rgba(0,0,0,.4)] sm:rounded-[30px] sm:p-3">
-              <Image
-                src="/trading-market.svg"
-                alt="Illustrative trading practice screen with a candlestick chart and market overview"
-                width={1200}
-                height={820}
-                priority
-                className="h-auto w-full rounded-[18px]"
-              />
-              <span className="absolute left-5 top-5 rounded-full border border-emerald-300/20 bg-emerald-400/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.14em] text-emerald-200 sm:left-7 sm:top-7">
-                Practice mode
-              </span>
+          <div className="relative mx-auto w-full max-w-[490px]">
+            <div className="absolute -inset-8 rounded-full bg-emerald-400/10 blur-3xl" />
+            <div className="relative overflow-hidden rounded-[28px] border border-white/10 bg-[#172a46] p-6 shadow-[0_35px_100px_rgba(0,0,0,.32)] sm:p-8">
+              <div className="flex items-center justify-between border-b border-white/10 pb-5">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[.2em] text-slate-400">
+                    Business structure
+                  </p>
+                  <p className="mt-2 text-sm font-semibold text-white">
+                    One clear relationship
+                  </p>
+                </div>
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-emerald-300/10 text-emerald-200">
+                  <Building2 size={22} />
+                </span>
+              </div>
+              <div className="mt-7 rounded-2xl border border-white/10 bg-[#102039] p-5 sm:p-6">
+                <p className="text-[10px] font-bold uppercase tracking-[.18em] text-emerald-200">
+                  Company
+                </p>
+                <p className="mt-2 text-xl font-semibold tracking-tight">
+                  GIYANSH GLOBAL SERVICE
+                </p>
+                <div className="my-5 flex items-center gap-3 text-slate-400">
+                  <span className="h-px flex-1 bg-white/10" />
+                  <span className="text-[10px] font-bold uppercase tracking-[.16em]">
+                    operates
+                  </span>
+                  <span className="h-px flex-1 bg-white/10" />
+                </div>
+                <div className="flex items-center justify-between rounded-xl border border-emerald-200/20 bg-emerald-200/[.06] p-4">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[.18em] text-emerald-200">
+                      Trading brand
+                    </p>
+                    <p className="mt-1.5 text-lg font-semibold tracking-[.04em]">
+                      RAO TRADE
+                    </p>
+                  </div>
+                  <MoveUpRight size={19} className="text-emerald-200" />
+                </div>
+              </div>
+              <div className="mt-5 flex items-start gap-3 rounded-xl bg-white/[.04] p-4 text-sm leading-6 text-slate-300">
+                <Check size={17} className="mt-1 shrink-0 text-emerald-300" />
+                The brand is distinct; the company relationship is transparent.
+              </div>
             </div>
-            <div className="absolute -bottom-5 right-3 rounded-2xl border border-white/10 bg-[#122440] px-4 py-3 shadow-xl sm:-bottom-6 sm:right-8 sm:px-5 sm:py-4">
-              <p className="text-[10px] font-bold uppercase tracking-[.14em] text-slate-400">Learn at your pace</p>
-              <p className="mt-1 text-sm font-bold text-white">A calmer way to get started</p>
-            </div>
+          </div>
+        </div>
+        <div className="border-t border-white/10">
+          <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-4 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+            <span>GIYANSH GLOBAL SERVICE · RAO TRADE</span>
+            <span>Clear information. Thoughtful business.</span>
           </div>
         </div>
       </section>
 
-      <section aria-label="Rao Trade learning benefits" className="relative z-10 -mt-1 bg-white py-8">
-        <div className="mx-auto grid max-w-7xl gap-3 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
-          {platformFeatures.map(([title, description], index) => (
-            <article
-              key={title}
-              className={`flex gap-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_10px_30px_rgba(15,23,42,.05)] sm:p-6 ${
-                index === 1 ? "md:border-x-0 md:rounded-none" : ""
-              }`}
-            >
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700">
-                {index === 0 ? <CircleDollarSign size={21} /> : index === 1 ? <GraduationCap size={21} /> : <ShieldCheck size={21} />}
-              </span>
-              <div>
-                <h2 className="font-bold text-slate-900">{title}</h2>
-                <p className="mt-1 text-sm leading-6 text-slate-600">{description}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="about" className="scroll-mt-24 py-16 sm:py-20">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[.8fr_1.2fr] lg:px-8">
+      <section id="about" className="scroll-mt-24 py-20 sm:py-28">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[.78fr_1.22fr] lg:gap-20 lg:px-10">
           <div>
-            <p className="text-xs font-black uppercase tracking-[.18em] text-blue-700">A better place to begin</p>
-            <h2 className="mt-3 text-3xl font-black leading-tight tracking-[-.035em] text-slate-950 sm:text-4xl">
-              Trading education, without the noise.
+            <p className="text-[11px] font-bold uppercase tracking-[.2em] text-emerald-800">
+              Company overview
+            </p>
+            <h2 className="mt-4 text-3xl font-semibold leading-tight tracking-[-.035em] text-[#14243b] sm:text-4xl">
+              A clear foundation for what comes next.
             </h2>
             <p className="mt-5 leading-7 text-slate-600">
-              Rao Trade offers a clear introduction to market mechanics, chart
-              analysis, and risk awareness. Learn the language of trading first,
-              then explore concepts using a simulated practice space.
+              GIYANSH GLOBAL SERVICE is the main company, with RAO TRADE
+              operating as a separate trading brand. The company’s specific
+              activities and the brand’s product range will be described here
+              as verified details are confirmed.
             </p>
-            <Link href="/login/" className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-blue-700 hover:text-blue-900">
-              Explore your practice account <ArrowRight size={16} />
+            <Link
+              href="/about/"
+              className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#1c625e] hover:text-[#143f3d]"
+            >
+              Learn about our structure <ArrowRight size={16} />
             </Link>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-3xl bg-[#0b1930] p-7 text-white sm:row-span-2 sm:p-8">
-              <ChartNoAxesCombined size={29} className="text-blue-300" />
-              <h3 className="mt-8 text-2xl font-black">Learn by understanding</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-300">
-                Explore how charts work and how market decisions can be
-                approached with care.
-              </p>
-              <div className="mt-8 flex h-24 items-end gap-2" aria-hidden="true">
-                {[36, 54, 43, 68, 59, 78, 70, 94, 82, 100].map((height, index) => (
-                  <span
-                    key={index}
-                    className={`flex-1 rounded-t-sm ${index % 3 === 0 ? "bg-emerald-400/80" : "bg-blue-400/80"}`}
-                    style={{ height: `${height}%` }}
-                  />
-                ))}
-              </div>
-            </div>
-            <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-7">
-              <BookOpen size={24} className="text-blue-700" />
-              <h3 className="mt-5 font-bold">Structured lessons</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">Make progress through bite-sized topics.</p>
-            </div>
-            <div className="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-7">
-              <ShieldCheck size={24} className="text-blue-700" />
-              <h3 className="mt-5 font-bold">Risk-first mindset</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">Keep responsible choices at the centre.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="learning" className="scroll-mt-24 bg-slate-50 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-black uppercase tracking-[.18em] text-blue-700">Your learning path</p>
-            <h2 className="mt-3 text-3xl font-black tracking-[-.035em] text-slate-950 sm:text-4xl">Start with the essentials</h2>
-            <p className="mt-4 leading-7 text-slate-600">A step-by-step foundation, from how markets work to responsible demo practice.</p>
-          </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {learningPaths.map(({ number, icon: Icon, title, description, topics }) => (
-              <article key={number} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:p-7">
+          <div className="grid gap-4 sm:grid-cols-3">
+            {companyPillars.map(({ icon: Icon, title, description }, index) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_12px_35px_rgba(15,23,42,.04)] sm:p-6"
+              >
                 <div className="flex items-center justify-between">
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-blue-50 text-blue-700"><Icon size={23} /></span>
-                  <span className="text-sm font-black tracking-[.12em] text-slate-300">{number}</span>
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#edf5f3] text-[#24645f]">
+                    <Icon size={21} />
+                  </span>
+                  <span className="text-xs font-bold tracking-[.16em] text-slate-300">
+                    0{index + 1}
+                  </span>
                 </div>
-                <h3 className="mt-6 text-xl font-black text-slate-900">{title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600">{description}</p>
-                <ul className="mt-5 flex flex-wrap gap-2">
-                  {topics.map((topic) => (
-                    <li key={topic} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">{topic}</li>
-                  ))}
-                </ul>
+                <h3 className="mt-6 text-base font-bold text-[#14243b]">
+                  {title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  {description}
+                </p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="concepts" className="scroll-mt-24 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-black uppercase tracking-[.18em] text-blue-700">Trading concepts</p>
-            <h2 className="mt-3 text-3xl font-black tracking-[-.035em] text-slate-950 sm:text-4xl">
-              Understand the ideas behind the charts
-            </h2>
-            <p className="mt-4 leading-7 text-slate-600">
-              Start with these core topics, explained for learning—not as signals or trading advice.
+      <section className="bg-[#f4f7f6] py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <p className="text-[11px] font-bold uppercase tracking-[.2em] text-emerald-800">
+                How we work
+              </p>
+              <h2 className="mt-4 text-3xl font-semibold tracking-[-.035em] text-[#14243b] sm:text-4xl">
+                The right details, at the right time.
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-6 text-slate-600">
+              A useful business website should make it easy to understand who
+              you’re dealing with—and what has, and has not, been confirmed.
             </p>
           </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {tradingConcepts.map(({ icon: Icon, title, description }) => (
-              <article key={title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                <span className="grid h-12 w-12 place-items-center rounded-xl bg-blue-50 text-blue-700">
-                  <Icon size={23} />
-                </span>
-                <h3 className="mt-5 text-lg font-black text-slate-900">{title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-600">{description}</p>
+          <div className="mt-9 grid gap-4 md:grid-cols-3">
+            {[
+              {
+                icon: PackageOpen,
+                title: "Product information",
+                text: "Catalogue entries will be added when product names, specifications and images are verified.",
+              },
+              {
+                icon: Globe2,
+                title: "Trading information",
+                text: "Markets, sourcing, fulfilment and domestic or international availability will be stated only when confirmed.",
+              },
+              {
+                icon: ShieldCheck,
+                title: "Business enquiries",
+                text: "Enquiry and quotation details will be published after official contact channels are provided.",
+              },
+            ].map(({ icon: Icon, title, text }) => (
+              <article
+                key={title}
+                className="rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7"
+              >
+                <Icon size={22} className="text-[#24645f]" />
+                <h3 className="mt-5 font-bold text-[#14243b]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">{text}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="practice" className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 overflow-hidden rounded-[28px] bg-blue-700 p-7 text-white sm:p-10 lg:grid-cols-[1fr_auto] lg:p-12">
+      <section className="px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+        <div className="mx-auto flex max-w-7xl flex-col gap-7 rounded-[24px] bg-[#14243b] p-7 text-white sm:p-10 lg:flex-row lg:items-center lg:justify-between lg:p-12">
           <div>
-            <p className="text-xs font-black uppercase tracking-[.18em] text-blue-200">Simulated trading</p>
-            <h2 className="mt-3 max-w-2xl text-3xl font-black leading-tight tracking-[-.035em] sm:text-4xl">Put your learning into practice—without real money.</h2>
-            <p className="mt-4 max-w-2xl leading-7 text-blue-100">
-              Explore market concepts with a virtual balance. Demo activity is
-              simulated; no real trades, deposits, or payouts are processed.
+            <p className="text-[11px] font-bold uppercase tracking-[.2em] text-emerald-200">
+              RAO TRADE
+            </p>
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">
+              A trading brand with room to grow.
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-300">
+              Explore the brand and its catalogue placeholders. Product and
+              trading information will be updated when confirmed.
             </p>
           </div>
-          <Link href="/login/" className="inline-flex h-13 items-center justify-center gap-2 rounded-xl bg-white px-6 text-sm font-black text-blue-800 transition hover:bg-blue-50">
-            Open demo workspace <ArrowRight size={17} />
+          <Link
+            href="/rao-trade/"
+            className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg bg-emerald-300 px-5 text-sm font-bold text-[#10243a] transition hover:bg-emerald-200"
+          >
+            Visit RAO TRADE <ArrowRight size={16} />
           </Link>
         </div>
       </section>
-
       <SiteFooter />
     </main>
   );
