@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import {
   Activity,
   ArrowDownRight,
@@ -24,6 +24,65 @@ import {
 import { MARKET_ASSETS, MARKET_CATEGORIES } from "../../lib/market-data";
 
 const WATCHLIST_KEY = "rao-trade-market-watchlist-v1";
+const WATCHLIST_CHANGE_EVENT = "rao-trade-watchlist-change";
+const EMPTY_WATCHLIST = Object.freeze([]);
+const EMPTY_WATCHLIST_SNAPSHOT = Object.freeze({
+  assets: EMPTY_WATCHLIST,
+  error: false,
+});
+const INVALID_WATCHLIST_SNAPSHOT = Object.freeze({
+  assets: EMPTY_WATCHLIST,
+  error: true,
+});
+let cachedWatchlistValue;
+let cachedWatchlistSnapshot = EMPTY_WATCHLIST_SNAPSHOT;
+
+function getWatchlistSnapshot() {
+  if (typeof window === "undefined") return EMPTY_WATCHLIST_SNAPSHOT;
+
+  let saved;
+  try {
+    saved = window.localStorage.getItem(WATCHLIST_KEY);
+  } catch {
+    return INVALID_WATCHLIST_SNAPSHOT;
+  }
+
+  if (!saved) return EMPTY_WATCHLIST_SNAPSHOT;
+  if (saved === cachedWatchlistValue) return cachedWatchlistSnapshot;
+
+  cachedWatchlistValue = saved;
+  try {
+    const assets = JSON.parse(saved);
+    if (
+      !Array.isArray(assets) ||
+      assets.some(
+        (id) =>
+          typeof id !== "string" ||
+          !MARKET_ASSETS.some((asset) => asset.id === id),
+      )
+    ) {
+      throw new TypeError("Saved watchlist has an invalid format.");
+    }
+    cachedWatchlistSnapshot = { assets, error: false };
+  } catch {
+    cachedWatchlistSnapshot = INVALID_WATCHLIST_SNAPSHOT;
+  }
+
+  return cachedWatchlistSnapshot;
+}
+
+function subscribeToWatchlist(onChange) {
+  window.addEventListener("storage", onChange);
+  window.addEventListener(WATCHLIST_CHANGE_EVENT, onChange);
+  return () => {
+    window.removeEventListener("storage", onChange);
+    window.removeEventListener(WATCHLIST_CHANGE_EVENT, onChange);
+  };
+}
+
+function notifyWatchlistChanged() {
+  window.dispatchEvent(new Event(WATCHLIST_CHANGE_EVENT));
+}
 
 const statusLabel = {
   realtime: "Real-time",
@@ -90,7 +149,12 @@ function DataUnavailable({ title, description, icon: Icon = Database }) {
 export default function MarketTerminal() {
   const [category, setCategory] = useState("all");
   const [search, setSearch] = useState("");
-  const [watchlist, setWatchlist] = useState([]);
+  const watchlistSnapshot = useSyncExternalStore(
+    subscribeToWatchlist,
+    getWatchlistSnapshot,
+    () => EMPTY_WATCHLIST_SNAPSHOT,
+  );
+  const watchlist = watchlistSnapshot.assets;
   const [selectedAssetId, setSelectedAssetId] = useState(MARKET_ASSETS[0].id);
   const [feed, setFeed] = useState({
     status: "checking",
@@ -98,30 +162,6 @@ export default function MarketTerminal() {
     quotes: [],
   });
   const [notice, setNotice] = useState("");
-
-  useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(WATCHLIST_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (
-          !Array.isArray(parsed) ||
-          parsed.some(
-            (id) =>
-              typeof id !== "string" ||
-              !MARKET_ASSETS.some((asset) => asset.id === id),
-          )
-        ) {
-          throw new Error("Saved watchlist has an invalid format.");
-        }
-        setWatchlist(parsed);
-      }
-    } catch {
-      setNotice(
-        "Your device watchlist could not be read. It may be unavailable or contain invalid saved data.",
-      );
-    }
-  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -158,7 +198,10 @@ export default function MarketTerminal() {
     return () => controller.abort();
   }, []);
 
-  const quotes = Array.isArray(feed.quotes) ? feed.quotes : [];
+  const quotes = useMemo(
+    () => (Array.isArray(feed.quotes) ? feed.quotes : []),
+    [feed.quotes],
+  );
   const quoteByAsset = useMemo(
     () => new Map(quotes.map((quote) => [quote.assetId, quote])),
     [quotes],
@@ -196,7 +239,7 @@ export default function MarketTerminal() {
 
     try {
       window.localStorage.setItem(WATCHLIST_KEY, JSON.stringify(updated));
-      setWatchlist(updated);
+      notifyWatchlistChanged();
       setNotice("Watchlist saved on this device only; it is not an account.");
     } catch {
       setNotice(
@@ -429,9 +472,11 @@ export default function MarketTerminal() {
           </button>
         </div>
 
-        {notice && (
+        {(notice || watchlistSnapshot.error) && (
           <p role="status" className="mt-3 text-xs leading-5 text-amber-200">
-            {notice}
+            {watchlistSnapshot.error
+              ? "Your device watchlist could not be read. It may be unavailable or contain invalid saved data."
+              : notice}
           </p>
         )}
 
