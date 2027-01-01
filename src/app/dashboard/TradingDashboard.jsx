@@ -15,6 +15,11 @@ import {
   TrendingUp,
   WalletCards,
 } from "lucide-react";
+import {
+  parsePracticeAmount,
+  readPracticeOrders,
+  savePracticeOrders,
+} from "../../../lib/demo-practice.mjs";
 
 const markets = [
   { symbol: "NIFTY 50", category: "INDEX · NSE", price: "24,188.65", change: "+0.42%", positive: true },
@@ -114,16 +119,24 @@ export default function TradingDashboard() {
       return;
     }
 
-    const savedName = window.localStorage.getItem("raoTradeName");
-    if (savedName) setDisplayName(savedName);
+    try {
+      const savedName = window.localStorage.getItem("raoTradeName");
+      if (savedName) setDisplayName(savedName);
+      setPracticeOrders(readPracticeOrders(window.localStorage));
+    } catch {
+      setFeedback({
+        type: "error",
+        message: "Saved demo data could not be read. Clear this site's browser storage to reset it.",
+      });
+    }
     setSessionReady(true);
   }, []);
 
   const selectedMarket = markets[selectedMarketIndex];
 
   function placePracticeOrder(side) {
-    const parsedAmount = Number(amount);
-    if (!Number.isFinite(parsedAmount) || parsedAmount <= 0) {
+    const parsedAmount = parsePracticeAmount(amount);
+    if (parsedAmount === null) {
       setFeedback({ type: "error", message: "Enter a practice amount greater than zero." });
       return;
     }
@@ -136,8 +149,19 @@ export default function TradingDashboard() {
       time: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
     };
 
-    setPracticeOrders((currentOrders) => [order, ...currentOrders]);
-    setFeedback({ type: "success", message: `${side} practice activity logged for this session. No order was sent to a broker.` });
+    const updatedOrders = [order, ...practiceOrders];
+    try {
+      savePracticeOrders(window.localStorage, updatedOrders);
+    } catch {
+      setFeedback({
+        type: "error",
+        message: "Practice activity could not be saved in this browser. No order was sent to a broker.",
+      });
+      return;
+    }
+
+    setPracticeOrders(updatedOrders);
+    setFeedback({ type: "success", message: `${side} practice activity saved in this browser. No order was sent to a broker.` });
   }
 
   function logOut() {
@@ -262,6 +286,17 @@ export default function TradingDashboard() {
             </span>
           </div>
 
+          {feedback && (
+            <p
+              role={feedback.type === "error" ? "alert" : "status"}
+              className={`mb-5 rounded-xl px-4 py-3 text-sm leading-6 ${
+                feedback.type === "error" ? "bg-rose-50 text-rose-800" : "bg-blue-50 text-blue-800"
+              }`}
+            >
+              {feedback.message}
+            </p>
+          )}
+
           {activeTab === "Overview" && (
             <div className="grid gap-5">
               <div className="grid gap-4 sm:grid-cols-3">
@@ -319,7 +354,7 @@ export default function TradingDashboard() {
                 <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
                   <div>
                     <h2 className="font-black text-slate-950">Recent practice activity</h2>
-                    <p className="mt-1 text-xs text-slate-500">Saved locally in this demo session.</p>
+                    <p className="mt-1 text-xs text-slate-500">Saved in this browser until its site data is cleared.</p>
                   </div>
                   <button type="button" onClick={() => setActiveTab("Activity")} className="text-xs font-bold text-blue-700 hover:text-blue-900">
                     View all
@@ -396,16 +431,6 @@ export default function TradingDashboard() {
                     Practice sell
                   </button>
                 </div>
-                {feedback && (
-                  <p
-                    role={feedback.type === "error" ? "alert" : "status"}
-                    className={`mt-4 rounded-lg px-3 py-2.5 text-xs leading-5 ${
-                      feedback.type === "error" ? "bg-rose-50 text-rose-800" : "bg-blue-50 text-blue-800"
-                    }`}
-                  >
-                    {feedback.message}
-                  </p>
-                )}
                 <p className="mt-4 border-t border-slate-100 pt-4 text-xs leading-5 text-slate-500">
                   This records a local practice activity only. No order is sent to a broker and your demo balance is unchanged.
                 </p>
@@ -440,7 +465,7 @@ export default function TradingDashboard() {
             <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
               <div className="border-b border-slate-100 px-5 py-4">
                 <h2 className="font-black text-slate-950">Practice activity</h2>
-                <p className="mt-1 text-xs text-slate-500">Only activity from this browser session is shown.</p>
+                <p className="mt-1 text-xs text-slate-500">Activity is stored only in this browser.</p>
               </div>
               {practiceOrders.length ? renderOrderRows(practiceOrders) : (
                 <div className="p-5">
@@ -457,7 +482,7 @@ export default function TradingDashboard() {
                   <span className="grid h-10 w-10 place-items-center rounded-xl bg-blue-50 text-sm font-black text-blue-700">{String(index + 1).padStart(2, "0")}</span>
                   <h2 className="mt-5 text-lg font-black text-slate-950">{title}</h2>
                   <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
-                  <Link href="/#concepts" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-blue-700">Read concepts <ArrowRight size={15} /></Link>
+                  <Link href="/learn/" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-blue-700">Open lesson <ArrowRight size={15} /></Link>
                 </article>
               ))}
             </div>

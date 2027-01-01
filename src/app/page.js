@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import Navbar from "./components/TradingNavbar";
+import SiteFooter from "./components/SiteFooter";
 
 const learningPaths = [
   {
@@ -101,7 +102,7 @@ export default function Home() {
                 Start learning <ArrowRight size={17} />
               </Link>
               <a
-                href="#learning"
+                href="/learn/"
                 className="inline-flex h-13 items-center justify-center rounded-xl border border-white/20 bg-white/5 px-6 text-sm font-bold text-white transition hover:bg-white/10"
               >
                 Explore the lessons
@@ -273,58 +274,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="bg-[#08152b] text-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_.7fr_.7fr] md:py-16 lg:px-8">
-          <div>
-            <Link href="/" className="inline-flex items-center gap-3">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-600 text-white">
-                <ChartNoAxesCombined size={22} strokeWidth={2.3} />
-              </span>
-              <span className="text-sm font-black tracking-[.12em]">RAO TRADE</span>
-            </Link>
-            <p className="mt-5 max-w-sm text-sm leading-7 text-slate-300">
-              Clear, approachable education for understanding markets and
-              practising with simulated tools.
-            </p>
-          </div>
-
-          <div>
-            <h2 className="text-sm font-bold text-white">Explore</h2>
-            <nav className="mt-4 grid justify-items-start gap-3" aria-label="Footer navigation">
-              {[
-                ["About", "#about"],
-                ["Learning path", "#learning"],
-                ["Trading concepts", "#concepts"],
-                ["Practice", "#practice"],
-              ].map(([label, href]) => (
-                <a key={href} href={href} className="text-sm text-slate-300 transition hover:text-white">
-                  {label}
-                </a>
-              ))}
-            </nav>
-          </div>
-
-          <div>
-            <h2 className="text-sm font-bold text-white">Get started</h2>
-            <p className="mt-4 text-sm leading-6 text-slate-300">
-              Explore the demo workspace and learn at your own pace.
-            </p>
-            <Link href="/login/" className="mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-blue-600 px-4 text-sm font-bold text-white transition hover:bg-blue-500">
-              Open demo <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-
-        <div className="border-t border-white/10">
-          <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-            <p className="text-xs leading-5 text-slate-400">
-              Educational content and simulated tools only. Trading involves risk;
-              this is not financial or investment advice.
-            </p>
-            <p className="shrink-0 text-xs text-slate-400">© {new Date().getFullYear()} Rao Trade</p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

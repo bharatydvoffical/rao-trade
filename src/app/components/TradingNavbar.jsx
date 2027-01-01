@@ -5,10 +5,10 @@ import { useState } from "react";
 import { ArrowRight, ChartNoAxesCombined, Menu, X } from "lucide-react";
 
 const navigation = [
-  ["About", "#about"],
-  ["Learning path", "#learning"],
-  ["Concepts", "#concepts"],
-  ["Practice", "#practice"],
+  ["About", "/#about"],
+  ["Learning path", "/#learning"],
+  ["Concepts", "/#concepts"],
+  ["Practice", "/#practice"],
 ];
 
 export default function TradingNavbar() {
