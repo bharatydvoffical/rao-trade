@@ -1,5 +1,7 @@
 import { siteConfig } from "../lib/site-config";
 
+export const dynamic = "force-static";
+
 const routes = [
   "",
   "/about/",
