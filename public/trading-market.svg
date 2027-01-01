@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" fill="none">
+  <defs>
+    <linearGradient id="background" x1="48" y1="40" x2="1152" y2="780" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101E35"/>
+      <stop offset="1" stop-color="#091426"/>
+    </linearGradient>
+    <linearGradient id="chartFill" x1="660" y1="312" x2="660" y2="681" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3982FF" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#3982FF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="line" x1="310" y1="520" x2="1080" y2="350" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#41D6AA"/>
+      <stop offset="1" stop-color="#6DA7FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="820" rx="28" fill="url(#background)"/>
+  <path d="M0 92H1200" stroke="#26364E"/>
+  <circle cx="43" cy="46" r="8" fill="#FF7272"/>
+  <circle cx="69" cy="46" r="8" fill="#FFC96B"/>
+  <circle cx="95" cy="46" r="8" fill="#45D6A4"/>
+  <text x="136" y="53" fill="#EAF0FA" font-family="Arial,sans-serif" font-size="18" font-weight="700">RAO TRADE</text>
+  <text x="1018" y="52" fill="#8B9CB5" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.6">DEMO WORKSPACE</text>
+
+  <rect x="34" y="116" width="1132" height="106" rx="16" fill="#111F34" stroke="#24344A"/>
+  <text x="62" y="151" fill="#8192AA" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">PRACTICE ACCOUNT</text>
+  <text x="62" y="191" fill="#F2F6FD" font-family="Arial,sans-serif" font-size="30" font-weight="700">₹10,000.00</text>
+  <rect x="1008" y="146" width="128" height="42" rx="21" fill="#163B39"/>
+  <circle cx="1030" cy="167" r="5" fill="#41D6AA"/>
+  <text x="1043" y="172" fill="#8FE4CB" font-family="Arial,sans-serif" font-size="12" font-weight="700">SIMULATED</text>
+
+  <rect x="34" y="246" width="770" height="532" rx="16" fill="#0D1A2D" stroke="#24344A"/>
+  <text x="62" y="285" fill="#EAF0FA" font-family="Arial,sans-serif" font-size="16" font-weight="700">Market overview</text>
+  <text x="62" y="310" fill="#7F91AB" font-family="Arial,sans-serif" font-size="12">Illustrative chart · Not live market data</text>
+  <rect x="664" y="266" width="108" height="31" rx="8" fill="#172740"/>
+  <text x="688" y="286" fill="#A8B7CB" font-family="Arial,sans-serif" font-size="11" font-weight="700">1D VIEW</text>
+
+  <path d="M72 359H766M72 423H766M72 487H766M72 551H766M72 615H766M72 679H766" stroke="#1C2C43"/>
+  <path d="M180 342V704M288 342V704M396 342V704M504 342V704M612 342V704M720 342V704" stroke="#192A40"/>
+  <path d="M72 572L126 551L177 564L230 500L282 519L336 477L390 492L444 434L497 452L550 414L605 431L661 367L716 384L766 345V704H72V572Z" fill="url(#chartFill)"/>
+  <path d="M72 572L126 551L177 564L230 500L282 519L336 477L390 492L444 434L497 452L550 414L605 431L661 367L716 384L766 345" stroke="url(#line)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="766" cy="345" r="6" fill="#6DA7FF" stroke="#0D1A2D" stroke-width="3"/>
+  <path d="M82 704H756" stroke="#52647D" stroke-width="1.5"/>
+  <text x="72" y="735" fill="#71839D" font-family="Arial,sans-serif" font-size="11">09:30</text>
+  <text x="280" y="735" fill="#71839D" font-family="Arial,sans-serif" font-size="11">11:00</text>
+  <text x="494" y="735" fill="#71839D" font-family="Arial,sans-serif" font-size="11">12:30</text>
+  <text x="702" y="735" fill="#71839D" font-family="Arial,sans-serif" font-size="11">14:00</text>
+
+  <rect x="828" y="246" width="338" height="532" rx="16" fill="#0D1A2D" stroke="#24344A"/>
+  <text x="856" y="285" fill="#EAF0FA" font-family="Arial,sans-serif" font-size="16" font-weight="700">Explore markets</text>
+  <text x="856" y="310" fill="#7F91AB" font-family="Arial,sans-serif" font-size="12">Sample instruments</text>
+  <rect x="852" y="337" width="290" height="82" rx="12" fill="#13233A"/>
+  <circle cx="882" cy="378" r="15" fill="#203C62"/>
+  <text x="875" y="383" fill="#8BB6FF" font-family="Arial,sans-serif" font-size="11" font-weight="700">FX</text>
+  <text x="910" y="372" fill="#EAF0FA" font-family="Arial,sans-serif" font-size="13" font-weight="700">EUR / USD</text>
+  <text x="910" y="393" fill="#71839D" font-family="Arial,sans-serif" font-size="11">Forex · Demo</text>
+  <path d="M1083 389L1093 379L1101 385L1115 366L1128 370" stroke="#41D6AA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="852" y="433" width="290" height="82" rx="12" fill="#13233A"/>
+  <circle cx="882" cy="474" r="15" fill="#203C62"/>
+  <text x="872" y="479" fill="#8BB6FF" font-family="Arial,sans-serif" font-size="10" font-weight="700">IN</text>
+  <text x="910" y="468" fill="#EAF0FA" font-family="Arial,sans-serif" font-size="13" font-weight="700">NIFTY 50</text>
+  <text x="910" y="489" fill="#71839D" font-family="Arial,sans-serif" font-size="11">Index · Demo</text>
+  <path d="M1083 485L1094 491L1101 475L1113 478L1128 458" stroke="#6DA7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="852" y="529" width="290" height="82" rx="12" fill="#13233A"/>
+  <circle cx="882" cy="570" r="15" fill="#3D3427"/>
+  <text x="876" y="575" fill="#F3C77B" font-family="Arial,sans-serif" font-size="11" font-weight="700">Au</text>
+  <text x="910" y="564" fill="#EAF0FA" font-family="Arial,sans-serif" font-size="13" font-weight="700">GOLD</text>
+  <text x="910" y="585" fill="#71839D" font-family="Arial,sans-serif" font-size="11">Commodity · Demo</text>
+  <path d="M1083 578L1094 562L1102 568L1114 552L1128 558" stroke="#F3C77B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="852" y="637" width="290" height="54" rx="12" fill="#153B38"/>
+  <path d="M876 664L883 671L896 654" stroke="#41D6AA" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="910" y="660" fill="#A5E8D5" font-family="Arial,sans-serif" font-size="11" font-weight="700">PRACTICE ONLY</text>
+  <text x="910" y="678" fill="#7BAE9F" font-family="Arial,sans-serif" font-size="10">No real trades or funds</text>
+</svg>

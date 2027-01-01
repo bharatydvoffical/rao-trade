@@ -2,28 +2,33 @@ import { BriefcaseBusiness, GraduationCap, Headset } from "lucide-react";
 
 export default function Benefits() {
   const benefits = [
-    [BriefcaseBusiness, "Career Growth", "Build practical skills for entry-level roles in banking and financial services."],
-    [GraduationCap, "Practical Learning", "Learn through live sessions, interview preparation, and job-readiness activities."],
-    [Headset, "Personal Support", "Get guidance with admissions, training, and placement preparation."],
+    [BriefcaseBusiness, "Market Education", "Build a foundation in market concepts and chart reading."],
+    [GraduationCap, "Demo Practice", "Explore a simulated workspace without real-money trades."],
+    [Headset, "Risk Awareness", "Learn to approach market decisions with care and discipline."],
   ];
 
   return (
-    <section id="benefits" className="scroll-mt-24 bg-white py-16">
+    <section id="benefits" className="scroll-mt-24 bg-white py-10 md:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8">
-          <h2 className="text-2xl font-bold text-slate-900 md:text-3xl">Why Choose Rao Trade</h2>
-          <p className="mt-2 text-sm text-slate-500">Practical support from training to career preparation.</p>
-        </div>
-        <div className="grid gap-5 md:grid-cols-3">
-          {benefits.map(([Icon, title, description]) => (
-            <article key={title} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-blue-200 hover:shadow-md">
-              <span className="grid h-11 w-11 place-items-center rounded-lg bg-blue-50 text-blue-700">
-                <Icon size={21} />
-              </span>
-              <h3 className="mt-4 text-lg font-bold text-slate-900">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
-            </article>
-          ))}
+        <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70 shadow-[0_12px_35px_rgba(15,23,42,.06)]">
+          <div className="grid md:grid-cols-3">
+            {benefits.map(([Icon, title, description], index) => (
+              <article
+                key={title}
+                className={`flex min-h-32 items-center gap-4 px-5 py-6 sm:px-7 ${
+                  index > 0 ? "border-t border-slate-200 md:border-l md:border-t-0" : ""
+                }`}
+              >
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-blue-600 text-white shadow-md shadow-blue-600/20">
+                  <Icon size={22} strokeWidth={2.2} />
+                </span>
+                <div>
+                  <h2 className="text-base font-bold text-slate-900 md:text-lg">{title}</h2>
+                  <p className="mt-1 text-sm leading-6 text-slate-600">{description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

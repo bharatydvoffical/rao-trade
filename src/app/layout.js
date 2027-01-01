@@ -12,8 +12,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Rao Trade | Markets & Trading Education",
-  description: "Practical stock market education in technical analysis, price action, market basics and risk management.",
+  title: "Rao Trade | Trading Education & Practice",
+  description:
+    "Learn market fundamentals, practise with simulated trading tools, and build a responsible approach to understanding financial markets.",
 };
 
 export default function RootLayout({ children }) {
