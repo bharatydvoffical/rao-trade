@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   Activity,
   ArrowRight,
@@ -16,9 +16,15 @@ import {
   WalletCards,
 } from "lucide-react";
 import {
+  DEMO_NAME_STORAGE_KEY,
+  DEMO_SESSION_STORAGE_KEY,
+  getDemoStorageSnapshot,
+  getServerDemoStorageSnapshot,
+  notifyDemoStorageChanged,
   parsePracticeAmount,
-  readPracticeOrders,
+  parsePracticeOrders,
   savePracticeOrders,
+  subscribeToDemoStorage,
 } from "../../../lib/demo-practice.mjs";
 
 const markets = [
@@ -108,29 +114,33 @@ export default function TradingDashboard() {
   const [activeTab, setActiveTab] = useState("Overview");
   const [selectedMarketIndex, setSelectedMarketIndex] = useState(0);
   const [amount, setAmount] = useState("500");
-  const [practiceOrders, setPracticeOrders] = useState([]);
   const [feedback, setFeedback] = useState(null);
-  const [displayName, setDisplayName] = useState("Trader");
-  const [sessionReady, setSessionReady] = useState(false);
+  const storageSnapshot = useSyncExternalStore(
+    subscribeToDemoStorage,
+    getDemoStorageSnapshot,
+    getServerDemoStorageSnapshot,
+  );
+  const demoState = JSON.parse(storageSnapshot);
+  const isDemoSession = demoState.demoSession === "true";
+  const displayName = demoState.displayName || "Trader";
+  let practiceOrders = [];
+  let historyError = demoState.storageError
+    ? "Browser storage is unavailable. Demo activity cannot be saved."
+    : "";
 
   useEffect(() => {
-    if (window.localStorage.getItem("raoTradeDemoSession") !== "true") {
+    if (!isDemoSession) {
       window.location.replace("/login/");
-      return;
     }
+  }, [isDemoSession]);
 
+  if (!historyError) {
     try {
-      const savedName = window.localStorage.getItem("raoTradeName");
-      if (savedName) setDisplayName(savedName);
-      setPracticeOrders(readPracticeOrders(window.localStorage));
+      practiceOrders = parsePracticeOrders(demoState.practiceOrders);
     } catch {
-      setFeedback({
-        type: "error",
-        message: "Saved demo data could not be read. Clear this site's browser storage to reset it.",
-      });
+      historyError = "Saved demo history is invalid. Clear this site's browser storage to reset it.";
     }
-    setSessionReady(true);
-  }, []);
+  }
 
   const selectedMarket = markets[selectedMarketIndex];
 
@@ -149,9 +159,9 @@ export default function TradingDashboard() {
       time: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
     };
 
-    const updatedOrders = [order, ...practiceOrders];
     try {
-      savePracticeOrders(window.localStorage, updatedOrders);
+      savePracticeOrders(window.localStorage, [order, ...practiceOrders]);
+      notifyDemoStorageChanged();
     } catch {
       setFeedback({
         type: "error",
@@ -160,17 +170,16 @@ export default function TradingDashboard() {
       return;
     }
 
-    setPracticeOrders(updatedOrders);
     setFeedback({ type: "success", message: `${side} practice activity saved in this browser. No order was sent to a broker.` });
   }
 
   function logOut() {
-    window.localStorage.removeItem("raoTradeDemoSession");
-    window.localStorage.removeItem("raoTradeName");
+    window.localStorage.removeItem(DEMO_SESSION_STORAGE_KEY);
+    window.localStorage.removeItem(DEMO_NAME_STORAGE_KEY);
     window.location.href = "/";
   }
 
-  if (!sessionReady) {
+  if (!isDemoSession) {
     return (
       <main className="grid min-h-screen place-items-center bg-slate-50 text-sm font-semibold text-slate-600">
         Loading demo workspace…
@@ -286,14 +295,14 @@ export default function TradingDashboard() {
             </span>
           </div>
 
-          {feedback && (
+          {(feedback || historyError) && (
             <p
-              role={feedback.type === "error" ? "alert" : "status"}
+              role={historyError || feedback?.type === "error" ? "alert" : "status"}
               className={`mb-5 rounded-xl px-4 py-3 text-sm leading-6 ${
-                feedback.type === "error" ? "bg-rose-50 text-rose-800" : "bg-blue-50 text-blue-800"
+                historyError || feedback?.type === "error" ? "bg-rose-50 text-rose-800" : "bg-blue-50 text-blue-800"
               }`}
             >
-              {feedback.message}
+              {historyError || feedback?.message}
             </p>
           )}
 

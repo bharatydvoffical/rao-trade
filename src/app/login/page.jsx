@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChartNoAxesCombined, ShieldCheck } from "lucide-react";
+import { DEMO_NAME_STORAGE_KEY, DEMO_SESSION_STORAGE_KEY } from "../../../lib/demo-practice.mjs";
 
 export default function LoginPage() {
   function startDemo(event) {
@@ -11,12 +12,12 @@ export default function LoginPage() {
     const name = formData.get("name");
 
     if (typeof name === "string" && name.trim()) {
-      window.localStorage.setItem("raoTradeName", name.trim());
+      window.localStorage.setItem(DEMO_NAME_STORAGE_KEY, name.trim());
     } else {
-      window.localStorage.removeItem("raoTradeName");
+      window.localStorage.removeItem(DEMO_NAME_STORAGE_KEY);
     }
 
-    window.localStorage.setItem("raoTradeDemoSession", "true");
+    window.localStorage.setItem(DEMO_SESSION_STORAGE_KEY, "true");
     window.location.href = "/dashboard/";
   }
 
