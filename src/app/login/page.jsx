@@ -1,69 +1,94 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { ArrowLeft, Eye, EyeOff, LockKeyhole, UserRound } from "lucide-react";
+import { ChartNoAxesCombined, ShieldCheck } from "lucide-react";
 
 export default function LoginPage() {
-  const [showPassword, setShowPassword] = useState(false);
-  const [registered, setRegistered] = useState(false);
-
-  async function submit(event) {
+  function startDemo(event) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const name = form.get("name");
-    if (registered && typeof name === "string" && name.trim()) {
+    const formData = new FormData(event.currentTarget);
+    const name = formData.get("name");
+
+    if (typeof name === "string" && name.trim()) {
       window.localStorage.setItem("raoTradeName", name.trim());
+    } else {
+      window.localStorage.removeItem("raoTradeName");
     }
-    window.localStorage.setItem("raoTradeAuthenticated", "true");
+
+    window.localStorage.setItem("raoTradeDemoSession", "true");
     window.location.href = "/dashboard/";
   }
 
   return (
-    <main className="grid min-h-screen bg-[#eef4ff] lg:grid-cols-[1fr_1fr]">
-      <section className="hidden items-center justify-center bg-[linear-gradient(135deg,#1d66f5,#123b83)] p-12 text-white lg:flex">
-        <div className="max-w-[480px]">
-          <Link href="/" className="mb-16 flex items-center gap-2 text-sm font-black"><ArrowLeft size={18} /> Back to website</Link>
-          <p className="text-sm font-black uppercase tracking-[.18em] text-[#bcd0ff]">Rao Trade Academy</p>
-          <h1 className="mt-5 text-5xl font-black leading-tight">Learn markets in a risk-free practice space.</h1>
-          <p className="mt-6 text-lg leading-8 text-[#d7e3ff]">Track your progress, practise strategies and build responsible trading habits.</p>
+    <main className="grid min-h-screen bg-[#f4f7fb] lg:grid-cols-[1.05fr_.95fr]">
+      <section className="relative hidden min-h-screen overflow-hidden bg-[#08152b] p-12 text-white lg:flex lg:items-center lg:justify-center">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_45%,rgba(29,102,245,.32),transparent_38%),linear-gradient(135deg,#08152b_0%,#102447_100%)]" />
+        <div className="relative z-10 w-full max-w-[520px]">
+          <Link href="/" className="inline-flex items-center gap-3" aria-label="Rao Trade home">
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-blue-600">
+              <ChartNoAxesCombined size={22} />
+            </span>
+            <span className="text-sm font-black tracking-[.12em]">RAO TRADE</span>
+          </Link>
+          <p className="mt-14 inline-flex items-center gap-2 rounded-full border border-amber-200/20 bg-amber-200/10 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.14em] text-amber-100">
+            <ShieldCheck size={14} /> Simulation only
+          </p>
+          <h1 className="mt-6 text-4xl font-black leading-tight tracking-[-.04em] xl:text-5xl">
+            Explore the markets in a practice workspace.
+          </h1>
+          <p className="mt-5 max-w-lg leading-7 text-slate-300">
+            Review sample charts, learn trading concepts, and save practice
+            activity locally. No real orders or money are involved.
+          </p>
+          <div className="relative mt-9 overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-2">
+            <Image
+              src="/trading-market.svg"
+              alt="Illustrative trading practice dashboard"
+              width={1200}
+              height={820}
+              className="h-auto w-full rounded-xl opacity-90"
+            />
+          </div>
         </div>
       </section>
-      <section className="flex items-center justify-center px-5 py-12">
-        <div className="w-full max-w-[420px] rounded-[28px] bg-white p-7 shadow-[0_20px_60px_rgba(45,82,140,.12)] sm:p-9">
-          <Link href="/" className="mb-7 inline-flex items-center gap-2 text-sm font-bold text-[#1d66f5] lg:hidden"><ArrowLeft size={16} /> Website</Link>
-          <span className="grid h-12 w-12 place-items-center rounded-full bg-[#1d66f5] text-sm font-black text-white">RT</span>
-          <h2 className="mt-6 text-3xl font-black text-[#13233a]">{registered ? "Create account" : "Welcome back"}</h2>
-          <p className="mt-2 text-sm text-[#718096]">{registered ? "Start your free Rao Trade profile" : "Log in to your practice account"}</p>
-          <form onSubmit={submit} className="mt-7 grid gap-4">
-            {registered && (
-              <label className="grid gap-2 text-sm font-bold text-[#40516a]">Full name
-                <span className="flex h-12 items-center gap-3 rounded-xl border border-[#dfe6ef] px-4">
-                  <UserRound size={18} className="text-[#8391a3]" />
-                  <input required name="name" className="min-w-0 flex-1 text-sm outline-none" placeholder="Enter name" />
-                </span>
-              </label>
-            )}
-            <label className="grid gap-2 text-sm font-bold text-[#40516a]">Email address
-              <span className="flex h-12 items-center gap-3 rounded-xl border border-[#dfe6ef] px-4">
-                <UserRound size={18} className="text-[#8391a3]" />
-                <input required type="email" name="email" className="min-w-0 flex-1 text-sm outline-none" placeholder="you@email.com" />
-              </span>
+
+      <section className="flex items-center justify-center px-4 py-10 sm:px-6">
+        <div className="w-full max-w-[440px] rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_24px_70px_rgba(15,23,42,.10)] sm:p-9">
+          <Link href="/" className="mb-8 inline-flex items-center gap-2 text-sm font-bold text-blue-700 lg:hidden">
+            <ChartNoAxesCombined size={18} /> Rao Trade
+          </Link>
+          <span className="grid h-12 w-12 place-items-center rounded-xl bg-blue-50 text-blue-700">
+            <ChartNoAxesCombined size={24} />
+          </span>
+          <p className="mt-6 text-xs font-black uppercase tracking-[.16em] text-blue-700">Demo workspace</p>
+          <h2 className="mt-2 text-3xl font-black tracking-tight text-slate-950">Start practising</h2>
+          <p className="mt-3 text-sm leading-6 text-slate-600">
+            Enter a display name if you like, then continue to the simulated dashboard.
+          </p>
+
+          <form onSubmit={startDemo} className="mt-7 grid gap-4">
+            <label htmlFor="demo-name" className="grid gap-2 text-sm font-bold text-slate-700">
+              Display name <span className="font-normal text-slate-500">(optional)</span>
+              <input
+                id="demo-name"
+                name="name"
+                type="text"
+                maxLength={40}
+                autoComplete="nickname"
+                placeholder="e.g. Alex"
+                className="h-12 rounded-xl border border-slate-200 px-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+              />
             </label>
-            <label className="grid gap-2 text-sm font-bold text-[#40516a]">Password
-              <span className="flex h-12 items-center gap-3 rounded-xl border border-[#dfe6ef] px-4">
-                <LockKeyhole size={18} className="text-[#8391a3]" />
-                <input required type={showPassword ? "text" : "password"} name="password" className="min-w-0 flex-1 text-sm outline-none" placeholder="Minimum 8 characters" />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label="Toggle password">{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button>
-              </span>
-            </label>
-            <button type="submit" className="mt-2 h-12 rounded-xl bg-[#1d66f5] text-sm font-black text-white">
-              {registered ? "Create free account" : "Log in"}
+            <button type="submit" className="mt-2 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-blue-700 px-5 text-sm font-black text-white transition hover:bg-blue-800">
+              Continue to demo <span aria-hidden="true">→</span>
             </button>
           </form>
-          <button type="button" onClick={() => setRegistered(!registered)} className="mt-6 w-full text-center text-sm font-bold text-[#1d66f5]">
-            {registered ? "Already have an account? Log in" : "New to Rao Trade? Create account"}
-          </button>
+
+          <p className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-900">
+            This creates a local demo session only. No password, payment,
+            identity documents, or live trading are used.
+          </p>
         </div>
       </section>
     </main>
