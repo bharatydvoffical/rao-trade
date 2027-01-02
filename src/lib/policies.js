@@ -181,7 +181,7 @@ export const policyPages = {
       {
         title: "No market feed is currently connected",
         paragraphs: [
-          "The platform currently has no licensed market-data provider configured. It does not display current market prices, price changes, trading volumes, top gainers, top losers, or financial-news headlines as live information.",
+          "The platform currently has no licensed market-data provider configured. It may display clearly labelled illustrative sample values for demonstration; these are not current market prices, quotes, trading volumes, top gainers or top losers. No financial-news headlines are presented as live information.",
         ],
       },
       {

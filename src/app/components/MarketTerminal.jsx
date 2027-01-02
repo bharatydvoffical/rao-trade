@@ -88,6 +88,7 @@ const statusLabel = {
   realtime: "Real-time",
   delayed: "Delayed",
   indicative: "Indicative",
+  sample: "Sample only · not live",
 };
 
 function formatNumber(value) {
@@ -227,6 +228,7 @@ export default function MarketTerminal() {
   });
 
   const movers = quotes
+    .filter((quote) => quote.dataStatus !== "sample")
     .filter((quote) => Number.isFinite(quote.percentageChange))
     .sort((left, right) => right.percentageChange - left.percentageChange);
   const gainers = movers.filter((quote) => quote.percentageChange > 0).slice(0, 3);
@@ -336,24 +338,61 @@ export default function MarketTerminal() {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-amber-300/20 bg-amber-300/[.055] p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+          <div
+            className={`mt-10 flex flex-col gap-4 rounded-2xl border p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5 ${
+              feed.status === "demo"
+                ? "border-sky-300/20 bg-sky-300/[.055]"
+                : "border-amber-300/20 bg-amber-300/[.055]"
+            }`}
+          >
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-amber-300/10 text-amber-200">
+              <span
+                className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg ${
+                  feed.status === "demo"
+                    ? "bg-sky-300/10 text-sky-200"
+                    : "bg-amber-300/10 text-amber-200"
+                }`}
+              >
                 <Clock3 size={16} />
               </span>
               <div>
-                <p className="text-sm font-bold text-amber-100">
-                  Market feed not connected
+                <p
+                  className={`text-sm font-bold ${
+                    feed.status === "demo" ? "text-sky-100" : "text-amber-100"
+                  }`}
+                >
+                  {feed.status === "demo"
+                    ? "Demo sample data only — not live"
+                    : "Market feed not connected"}
                 </p>
-                <p className="mt-1 max-w-2xl text-xs leading-5 text-amber-100/70">
-                  {feed.message} No prices or market movements are being shown
-                  as live, delayed, or indicative quotes.
+                <p
+                  className={`mt-1 max-w-2xl text-xs leading-5 ${
+                    feed.status === "demo"
+                      ? "text-sky-100/70"
+                      : "text-amber-100/70"
+                  }`}
+                >
+                  {feed.message}
                 </p>
               </div>
             </div>
-            <span className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-amber-200/20 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.12em] text-amber-100">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-300" />
-              {feed.status === "checking" ? "Checking" : "Unavailable"}
+            <span
+              className={`inline-flex w-fit shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.12em] ${
+                feed.status === "demo"
+                  ? "border-sky-200/20 text-sky-100"
+                  : "border-amber-200/20 text-amber-100"
+              }`}
+            >
+              <span
+                className={`h-1.5 w-1.5 rounded-full ${
+                  feed.status === "demo" ? "bg-sky-300" : "bg-amber-300"
+                }`}
+              />
+              {feed.status === "demo"
+                ? "Sample only"
+                : feed.status === "checking"
+                  ? "Checking"
+                  : "Unavailable"}
             </span>
           </div>
         </div>
@@ -408,8 +447,8 @@ export default function MarketTerminal() {
               Browse instruments
             </h2>
             <p className="mt-2 text-sm text-slate-500">
-              Prices, changes, volume and charts appear only after a data source
-              is connected and verified.
+              Sample values are illustrative only. Current prices and charts
+              require a connected, verified provider.
             </p>
           </div>
           <div className="relative w-full sm:max-w-xs">
@@ -608,9 +647,11 @@ export default function MarketTerminal() {
                   : "No quote source"}
               </span>
               <span>
-                {selectedQuote
+                {selectedQuote?.asOf
                   ? `As of ${new Date(selectedQuote.asOf).toLocaleString()}`
-                  : "Volume unavailable"}
+                  : selectedQuote?.dataStatus === "sample"
+                    ? "Illustrative sample · no live timestamp"
+                    : "Volume unavailable"}
               </span>
             </div>
           </div>

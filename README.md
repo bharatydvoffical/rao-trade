@@ -23,8 +23,10 @@ GitHub Actions runs lint, tests and a production build on pushes and pull reques
 
 ## Market data and service status
 
-- No licensed market-data provider is configured. The dashboard therefore shows no prices, changes, volume, news or charts as live market data.
-- `GET /api/market/snapshot` currently returns `503` with an explicit `not_configured` status and an empty quote list.
+- Copy `.env.example` to `.env.local` and set `POLYGON_API_KEY` for local development, or set it in the server environment for deployment.
+- The server-side Polygon.io adapter serves only supported US stock and crypto snapshots. It does not invent Indian, commodity, index or currency quotes.
+- Without a provider key, `GET /api/market/snapshot` returns clearly marked illustrative sample quotes (`status: "demo"`); these values are not current or live market data.
+- With `POLYGON_API_KEY` set, the server-side adapter requests supported US stock and crypto snapshots from Polygon.io.
 - `src/lib/market-data.js` contains the instrument catalogue and a quote normalizer. Provider adapters must normalize source, timestamp, currency and `realtime`, `delayed` or `indicative` status before returning any quote.
 - Provider credentials must be stored as server-side environment variables in the hosting provider. Never expose them in client code.
 - There is no broker integration, order execution, exchange, custody, payment handling or investment-advisory functionality.
